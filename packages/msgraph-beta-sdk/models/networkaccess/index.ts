@@ -1808,6 +1808,8 @@ export function createPolicyFromDiscriminatorValue(parseNode: ParseNode | undefi
                     return deserializeIntoThreatIntelligencePolicy;
                 case "#microsoft.graph.networkaccess.tlsInspectionPolicy":
                     return deserializeIntoTlsInspectionPolicy;
+                case "#microsoft.graph.networkaccess.webFilteringPolicy":
+                    return deserializeIntoWebFilteringPolicy;
             }
         }
     }
@@ -1845,6 +1847,8 @@ export function createPolicyLinkFromDiscriminatorValue(parseNode: ParseNode | un
                     return deserializeIntoThreatIntelligencePolicyLink;
                 case "#microsoft.graph.networkaccess.tlsInspectionPolicyLink":
                     return deserializeIntoTlsInspectionPolicyLink;
+                case "#microsoft.graph.networkaccess.webFilteringPolicyLink":
+                    return deserializeIntoWebFilteringPolicyLink;
             }
         }
     }
@@ -1903,6 +1907,8 @@ export function createPolicyRuleFromDiscriminatorValue(parseNode: ParseNode | un
                     return deserializeIntoUrlDestinationFilteringRule;
                 case "#microsoft.graph.networkaccess.webCategoryFilteringRule":
                     return deserializeIntoWebCategoryFilteringRule;
+                case "#microsoft.graph.networkaccess.webFilteringRule":
+                    return deserializeIntoWebFilteringRule;
             }
         }
     }
@@ -2557,6 +2563,167 @@ export function createWebCategoryFilteringRuleFromDiscriminatorValue(parseNode: 
 // @ts-ignore
 export function createWebCategoryFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoWebCategory;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringActionAllow}
+ */
+// @ts-ignore
+export function createWebFilteringActionAllowFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringActionAllow;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringActionBlock}
+ */
+// @ts-ignore
+export function createWebFilteringActionBlockFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringActionBlock;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringAction}
+ */
+// @ts-ignore
+export function createWebFilteringActionFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    if(!parseNode) throw new Error("parseNode cannot be undefined");
+    const mappingValueNode = parseNode?.getChildNode("@odata.type");
+    if (mappingValueNode) {
+        const mappingValue = mappingValueNode.getStringValue();
+        if (mappingValue) {
+            switch (mappingValue) {
+                case "#microsoft.graph.networkaccess.webFilteringActionAllow":
+                    return deserializeIntoWebFilteringActionAllow;
+                case "#microsoft.graph.networkaccess.webFilteringActionBlock":
+                    return deserializeIntoWebFilteringActionBlock;
+            }
+        }
+    }
+    return deserializeIntoWebFilteringAction;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringDestinationMatching}
+ */
+// @ts-ignore
+export function createWebFilteringDestinationMatchingFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringDestinationMatching;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringDestinationTarget}
+ */
+// @ts-ignore
+export function createWebFilteringDestinationTargetFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    if(!parseNode) throw new Error("parseNode cannot be undefined");
+    const mappingValueNode = parseNode?.getChildNode("@odata.type");
+    if (mappingValueNode) {
+        const mappingValue = mappingValueNode.getStringValue();
+        if (mappingValue) {
+            switch (mappingValue) {
+                case "#microsoft.graph.networkaccess.webFilteringUrlDestination":
+                    return deserializeIntoWebFilteringUrlDestination;
+                case "#microsoft.graph.networkaccess.webFilteringWebCategoryDestination":
+                    return deserializeIntoWebFilteringWebCategoryDestination;
+            }
+        }
+    }
+    return deserializeIntoWebFilteringDestinationTarget;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringMatchingConditions}
+ */
+// @ts-ignore
+export function createWebFilteringMatchingConditionsFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringMatchingConditions;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringPolicyCollectionResponse}
+ */
+// @ts-ignore
+export function createWebFilteringPolicyCollectionResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringPolicyCollectionResponse;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringPolicy}
+ */
+// @ts-ignore
+export function createWebFilteringPolicyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringPolicy;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringPolicyLink}
+ */
+// @ts-ignore
+export function createWebFilteringPolicyLinkFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringPolicyLink;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringPolicySettings}
+ */
+// @ts-ignore
+export function createWebFilteringPolicySettingsFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringPolicySettings;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringRule}
+ */
+// @ts-ignore
+export function createWebFilteringRuleFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringRule;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringRuleSettings}
+ */
+// @ts-ignore
+export function createWebFilteringRuleSettingsFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringRuleSettings;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringSourceMatching}
+ */
+// @ts-ignore
+export function createWebFilteringSourceMatchingFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringSourceMatching;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringUrlDestination}
+ */
+// @ts-ignore
+export function createWebFilteringUrlDestinationFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringUrlDestination;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {WebFilteringWebCategoryDestination}
+ */
+// @ts-ignore
+export function createWebFilteringWebCategoryDestinationFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoWebFilteringWebCategoryDestination;
 }
 export interface CrossTenantAccess extends AdditionalDataHolder, BackedModel, Parsable {
     /**
@@ -3938,6 +4105,7 @@ export function deserializeIntoNetworkAccessRoot(networkAccessRoot: Partial<Netw
         "threatIntelligencePolicies": n => { networkAccessRoot.threatIntelligencePolicies = n.getCollectionOfObjectValues<ThreatIntelligencePolicy>(createThreatIntelligencePolicyFromDiscriminatorValue); },
         "tls": n => { networkAccessRoot.tls = n.getObjectValue<TlsTermination>(createTlsTerminationFromDiscriminatorValue); },
         "tlsInspectionPolicies": n => { networkAccessRoot.tlsInspectionPolicies = n.getCollectionOfObjectValues<TlsInspectionPolicy>(createTlsInspectionPolicyFromDiscriminatorValue); },
+        "webFilteringPolicies": n => { networkAccessRoot.webFilteringPolicies = n.getCollectionOfObjectValues<WebFilteringPolicy>(createWebFilteringPolicyFromDiscriminatorValue); },
     }
 }
 /**
@@ -4915,6 +5083,195 @@ export function deserializeIntoWebCategoryFilteringRule(webCategoryFilteringRule
         ...deserializeIntoFilteringRule(webCategoryFilteringRule),
     }
 }
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringAction The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringAction(webFilteringAction: Partial<WebFilteringAction> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "backingStoreEnabled": n => { webFilteringAction.backingStoreEnabled = true; },
+        "@odata.type": n => { webFilteringAction.odataType = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringActionAllow The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringActionAllow(webFilteringActionAllow: Partial<WebFilteringActionAllow> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoWebFilteringAction(webFilteringActionAllow),
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringActionBlock The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringActionBlock(webFilteringActionBlock: Partial<WebFilteringActionBlock> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoWebFilteringAction(webFilteringActionBlock),
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringDestinationMatching The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringDestinationMatching(webFilteringDestinationMatching: Partial<WebFilteringDestinationMatching> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "backingStoreEnabled": n => { webFilteringDestinationMatching.backingStoreEnabled = true; },
+        "httpRequestMethod": n => { webFilteringDestinationMatching.httpRequestMethod = n.getCollectionOfEnumValues<HttpRequestMethod>(HttpRequestMethodObject); },
+        "@odata.type": n => { webFilteringDestinationMatching.odataType = n.getStringValue(); },
+        "targets": n => { webFilteringDestinationMatching.targets = n.getCollectionOfObjectValues<WebFilteringDestinationTarget>(createWebFilteringDestinationTargetFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringDestinationTarget The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringDestinationTarget(webFilteringDestinationTarget: Partial<WebFilteringDestinationTarget> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "backingStoreEnabled": n => { webFilteringDestinationTarget.backingStoreEnabled = true; },
+        "@odata.type": n => { webFilteringDestinationTarget.odataType = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringMatchingConditions The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringMatchingConditions(webFilteringMatchingConditions: Partial<WebFilteringMatchingConditions> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "backingStoreEnabled": n => { webFilteringMatchingConditions.backingStoreEnabled = true; },
+        "destinations": n => { webFilteringMatchingConditions.destinations = n.getObjectValue<WebFilteringDestinationMatching>(createWebFilteringDestinationMatchingFromDiscriminatorValue); },
+        "@odata.type": n => { webFilteringMatchingConditions.odataType = n.getStringValue(); },
+        "sources": n => { webFilteringMatchingConditions.sources = n.getObjectValue<WebFilteringSourceMatching>(createWebFilteringSourceMatchingFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringPolicy The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringPolicy(webFilteringPolicy: Partial<WebFilteringPolicy> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoPolicy(webFilteringPolicy),
+        "lastModifiedDateTime": n => { webFilteringPolicy.lastModifiedDateTime = n.getDateValue(); },
+        "settings": n => { webFilteringPolicy.settings = n.getObjectValue<WebFilteringPolicySettings>(createWebFilteringPolicySettingsFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringPolicyCollectionResponse The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringPolicyCollectionResponse(webFilteringPolicyCollectionResponse: Partial<WebFilteringPolicyCollectionResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoBaseCollectionPaginationCountResponse(webFilteringPolicyCollectionResponse),
+        "value": n => { webFilteringPolicyCollectionResponse.value = n.getCollectionOfObjectValues<WebFilteringPolicy>(createWebFilteringPolicyFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringPolicyLink The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringPolicyLink(webFilteringPolicyLink: Partial<WebFilteringPolicyLink> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoPolicyLink(webFilteringPolicyLink),
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringPolicySettings The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringPolicySettings(webFilteringPolicySettings: Partial<WebFilteringPolicySettings> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "backingStoreEnabled": n => { webFilteringPolicySettings.backingStoreEnabled = true; },
+        "defaultAction": n => { webFilteringPolicySettings.defaultAction = n.getObjectValue<WebFilteringAction>(createWebFilteringActionFromDiscriminatorValue); },
+        "@odata.type": n => { webFilteringPolicySettings.odataType = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringRule The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringRule(webFilteringRule: Partial<WebFilteringRule> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoPolicyRule(webFilteringRule),
+        "action": n => { webFilteringRule.action = n.getObjectValue<WebFilteringAction>(createWebFilteringActionFromDiscriminatorValue); },
+        "description": n => { webFilteringRule.description = n.getStringValue(); },
+        "matchingConditions": n => { webFilteringRule.matchingConditions = n.getObjectValue<WebFilteringMatchingConditions>(createWebFilteringMatchingConditionsFromDiscriminatorValue); },
+        "priority": n => { webFilteringRule.priority = n.getNumberValue(); },
+        "settings": n => { webFilteringRule.settings = n.getObjectValue<WebFilteringRuleSettings>(createWebFilteringRuleSettingsFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringRuleSettings The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringRuleSettings(webFilteringRuleSettings: Partial<WebFilteringRuleSettings> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "backingStoreEnabled": n => { webFilteringRuleSettings.backingStoreEnabled = true; },
+        "@odata.type": n => { webFilteringRuleSettings.odataType = n.getStringValue(); },
+        "status": n => { webFilteringRuleSettings.status = n.getEnumValue<SecurityRuleStatus>(SecurityRuleStatusObject); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringSourceMatching The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringSourceMatching(webFilteringSourceMatching: Partial<WebFilteringSourceMatching> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "backingStoreEnabled": n => { webFilteringSourceMatching.backingStoreEnabled = true; },
+        "@odata.type": n => { webFilteringSourceMatching.odataType = n.getStringValue(); },
+        "sessionType": n => { webFilteringSourceMatching.sessionType = n.getCollectionOfEnumValues<SessionType>(SessionTypeObject); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringUrlDestination The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringUrlDestination(webFilteringUrlDestination: Partial<WebFilteringUrlDestination> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoWebFilteringDestinationTarget(webFilteringUrlDestination),
+        "values": n => { webFilteringUrlDestination.values = n.getCollectionOfPrimitiveValues<string>("string"); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param WebFilteringWebCategoryDestination The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoWebFilteringWebCategoryDestination(webFilteringWebCategoryDestination: Partial<WebFilteringWebCategoryDestination> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoWebFilteringDestinationTarget(webFilteringWebCategoryDestination),
+        "values": n => { webFilteringWebCategoryDestination.values = n.getCollectionOfPrimitiveValues<string>("string"); },
+    }
+}
 export interface Destination extends AdditionalDataHolder, BackedModel, Parsable {
     /**
      * Stores model information.
@@ -5521,6 +5878,7 @@ export interface Headers extends AdditionalDataHolder, BackedModel, Parsable {
     xForwardedFor?: string | null;
 }
 export type HttpMethod = (typeof HttpMethodObject)[keyof typeof HttpMethodObject];
+export type HttpRequestMethod = (typeof HttpRequestMethodObject)[keyof typeof HttpRequestMethodObject];
 export type IkeEncryption = (typeof IkeEncryptionObject)[keyof typeof IkeEncryptionObject];
 export type IkeIntegrity = (typeof IkeIntegrityObject)[keyof typeof IkeIntegrityObject];
 export type IntentCategory = (typeof IntentCategoryObject)[keyof typeof IntentCategoryObject];
@@ -5682,6 +6040,10 @@ export interface NetworkAccessRoot extends Entity, Parsable {
      * Allows you to configure TLS termination for your organization's network traffic through Global Secure Access.
      */
     tlsInspectionPolicies?: TlsInspectionPolicy[] | null;
+    /**
+     * The web filtering policies that define how Global Secure Access allows or blocks web traffic.
+     */
+    webFilteringPolicies?: WebFilteringPolicy[] | null;
 }
 export interface NetworkAccessTraffic extends AdditionalDataHolder, BackedModel, Parsable {
     /**
@@ -7675,6 +8037,7 @@ export function serializeNetworkAccessRoot(writer: SerializationWriter, networkA
     writer.writeCollectionOfObjectValues<ThreatIntelligencePolicy>("threatIntelligencePolicies", networkAccessRoot.threatIntelligencePolicies, serializeThreatIntelligencePolicy);
     writer.writeObjectValue<TlsTermination>("tls", networkAccessRoot.tls, serializeTlsTermination);
     writer.writeCollectionOfObjectValues<TlsInspectionPolicy>("tlsInspectionPolicies", networkAccessRoot.tlsInspectionPolicies, serializeTlsInspectionPolicy);
+    writer.writeCollectionOfObjectValues<WebFilteringPolicy>("webFilteringPolicies", networkAccessRoot.webFilteringPolicies, serializeWebFilteringPolicy);
 }
 /**
  * Serializes information the current object
@@ -7792,6 +8155,9 @@ export function serializePolicy(writer: SerializationWriter, policy: Partial<Pol
         case "#microsoft.graph.networkaccess.tlsInspectionPolicy":
             serializeTlsInspectionPolicy(writer, policy, true);
         break;
+        case "#microsoft.graph.networkaccess.webFilteringPolicy":
+            serializeWebFilteringPolicy(writer, policy, true);
+        break;
     }
 }
 /**
@@ -7822,6 +8188,9 @@ export function serializePolicyLink(writer: SerializationWriter, policyLink: Par
         break;
         case "#microsoft.graph.networkaccess.tlsInspectionPolicyLink":
             serializeTlsInspectionPolicyLink(writer, policyLink, true);
+        break;
+        case "#microsoft.graph.networkaccess.webFilteringPolicyLink":
+            serializeWebFilteringPolicyLink(writer, policyLink, true);
         break;
     }
 }
@@ -7881,6 +8250,9 @@ export function serializePolicyRule(writer: SerializationWriter, policyRule: Par
         break;
         case "#microsoft.graph.networkaccess.webCategoryFilteringRule":
             serializeWebCategoryFilteringRule(writer, policyRule, true);
+        break;
+        case "#microsoft.graph.networkaccess.webFilteringRule":
+            serializeWebFilteringRule(writer, policyRule, true);
         break;
     }
 }
@@ -8816,6 +9188,212 @@ export function serializeWebCategoryFilteringRule(writer: SerializationWriter, w
     if (!webCategoryFilteringRule || isSerializingDerivedType) { return; }
     serializeFilteringRule(writer, webCategoryFilteringRule, isSerializingDerivedType)
 }
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringAction The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringAction(writer: SerializationWriter, webFilteringAction: Partial<WebFilteringAction> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringAction || isSerializingDerivedType) { return; }
+    writer.writeStringValue("@odata.type", webFilteringAction.odataType);
+    writer.writeAdditionalData(webFilteringAction.additionalData);
+    switch (webFilteringAction.odataType) {
+        case "#microsoft.graph.networkaccess.webFilteringActionAllow":
+            serializeWebFilteringActionAllow(writer, webFilteringAction, true);
+        break;
+        case "#microsoft.graph.networkaccess.webFilteringActionBlock":
+            serializeWebFilteringActionBlock(writer, webFilteringAction, true);
+        break;
+    }
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringActionAllow The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringActionAllow(writer: SerializationWriter, webFilteringActionAllow: Partial<WebFilteringActionAllow> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringActionAllow || isSerializingDerivedType) { return; }
+    serializeWebFilteringAction(writer, webFilteringActionAllow, isSerializingDerivedType)
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringActionBlock The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringActionBlock(writer: SerializationWriter, webFilteringActionBlock: Partial<WebFilteringActionBlock> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringActionBlock || isSerializingDerivedType) { return; }
+    serializeWebFilteringAction(writer, webFilteringActionBlock, isSerializingDerivedType)
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringDestinationMatching The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringDestinationMatching(writer: SerializationWriter, webFilteringDestinationMatching: Partial<WebFilteringDestinationMatching> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringDestinationMatching || isSerializingDerivedType) { return; }
+    writer.writeEnumValue<HttpRequestMethod[]>("httpRequestMethod", webFilteringDestinationMatching.httpRequestMethod);
+    writer.writeStringValue("@odata.type", webFilteringDestinationMatching.odataType);
+    writer.writeCollectionOfObjectValues<WebFilteringDestinationTarget>("targets", webFilteringDestinationMatching.targets, serializeWebFilteringDestinationTarget);
+    writer.writeAdditionalData(webFilteringDestinationMatching.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringDestinationTarget The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringDestinationTarget(writer: SerializationWriter, webFilteringDestinationTarget: Partial<WebFilteringDestinationTarget> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringDestinationTarget || isSerializingDerivedType) { return; }
+    writer.writeStringValue("@odata.type", webFilteringDestinationTarget.odataType);
+    writer.writeAdditionalData(webFilteringDestinationTarget.additionalData);
+    switch (webFilteringDestinationTarget.odataType) {
+        case "#microsoft.graph.networkaccess.webFilteringUrlDestination":
+            serializeWebFilteringUrlDestination(writer, webFilteringDestinationTarget, true);
+        break;
+        case "#microsoft.graph.networkaccess.webFilteringWebCategoryDestination":
+            serializeWebFilteringWebCategoryDestination(writer, webFilteringDestinationTarget, true);
+        break;
+    }
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringMatchingConditions The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringMatchingConditions(writer: SerializationWriter, webFilteringMatchingConditions: Partial<WebFilteringMatchingConditions> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringMatchingConditions || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<WebFilteringDestinationMatching>("destinations", webFilteringMatchingConditions.destinations, serializeWebFilteringDestinationMatching);
+    writer.writeStringValue("@odata.type", webFilteringMatchingConditions.odataType);
+    writer.writeObjectValue<WebFilteringSourceMatching>("sources", webFilteringMatchingConditions.sources, serializeWebFilteringSourceMatching);
+    writer.writeAdditionalData(webFilteringMatchingConditions.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringPolicy The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringPolicy(writer: SerializationWriter, webFilteringPolicy: Partial<WebFilteringPolicy> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringPolicy || isSerializingDerivedType) { return; }
+    serializePolicy(writer, webFilteringPolicy, isSerializingDerivedType)
+    writer.writeDateValue("lastModifiedDateTime", webFilteringPolicy.lastModifiedDateTime);
+    writer.writeObjectValue<WebFilteringPolicySettings>("settings", webFilteringPolicy.settings, serializeWebFilteringPolicySettings);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringPolicyCollectionResponse The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringPolicyCollectionResponse(writer: SerializationWriter, webFilteringPolicyCollectionResponse: Partial<WebFilteringPolicyCollectionResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringPolicyCollectionResponse || isSerializingDerivedType) { return; }
+    serializeBaseCollectionPaginationCountResponse(writer, webFilteringPolicyCollectionResponse, isSerializingDerivedType)
+    writer.writeCollectionOfObjectValues<WebFilteringPolicy>("value", webFilteringPolicyCollectionResponse.value, serializeWebFilteringPolicy);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringPolicyLink The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringPolicyLink(writer: SerializationWriter, webFilteringPolicyLink: Partial<WebFilteringPolicyLink> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringPolicyLink || isSerializingDerivedType) { return; }
+    serializePolicyLink(writer, webFilteringPolicyLink, isSerializingDerivedType)
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringPolicySettings The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringPolicySettings(writer: SerializationWriter, webFilteringPolicySettings: Partial<WebFilteringPolicySettings> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringPolicySettings || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<WebFilteringAction>("defaultAction", webFilteringPolicySettings.defaultAction, serializeWebFilteringAction);
+    writer.writeStringValue("@odata.type", webFilteringPolicySettings.odataType);
+    writer.writeAdditionalData(webFilteringPolicySettings.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringRule The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringRule(writer: SerializationWriter, webFilteringRule: Partial<WebFilteringRule> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringRule || isSerializingDerivedType) { return; }
+    serializePolicyRule(writer, webFilteringRule, isSerializingDerivedType)
+    writer.writeObjectValue<WebFilteringAction>("action", webFilteringRule.action, serializeWebFilteringAction);
+    writer.writeStringValue("description", webFilteringRule.description);
+    writer.writeObjectValue<WebFilteringMatchingConditions>("matchingConditions", webFilteringRule.matchingConditions, serializeWebFilteringMatchingConditions);
+    writer.writeNumberValue("priority", webFilteringRule.priority);
+    writer.writeObjectValue<WebFilteringRuleSettings>("settings", webFilteringRule.settings, serializeWebFilteringRuleSettings);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringRuleSettings The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringRuleSettings(writer: SerializationWriter, webFilteringRuleSettings: Partial<WebFilteringRuleSettings> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringRuleSettings || isSerializingDerivedType) { return; }
+    writer.writeStringValue("@odata.type", webFilteringRuleSettings.odataType);
+    writer.writeEnumValue<SecurityRuleStatus>("status", webFilteringRuleSettings.status);
+    writer.writeAdditionalData(webFilteringRuleSettings.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringSourceMatching The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringSourceMatching(writer: SerializationWriter, webFilteringSourceMatching: Partial<WebFilteringSourceMatching> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringSourceMatching || isSerializingDerivedType) { return; }
+    writer.writeStringValue("@odata.type", webFilteringSourceMatching.odataType);
+    writer.writeEnumValue<SessionType[]>("sessionType", webFilteringSourceMatching.sessionType);
+    writer.writeAdditionalData(webFilteringSourceMatching.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringUrlDestination The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringUrlDestination(writer: SerializationWriter, webFilteringUrlDestination: Partial<WebFilteringUrlDestination> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringUrlDestination || isSerializingDerivedType) { return; }
+    serializeWebFilteringDestinationTarget(writer, webFilteringUrlDestination, isSerializingDerivedType)
+    writer.writeCollectionOfPrimitiveValues<string>("values", webFilteringUrlDestination.values);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param WebFilteringWebCategoryDestination The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeWebFilteringWebCategoryDestination(writer: SerializationWriter, webFilteringWebCategoryDestination: Partial<WebFilteringWebCategoryDestination> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!webFilteringWebCategoryDestination || isSerializingDerivedType) { return; }
+    serializeWebFilteringDestinationTarget(writer, webFilteringWebCategoryDestination, isSerializingDerivedType)
+    writer.writeCollectionOfPrimitiveValues<string>("values", webFilteringWebCategoryDestination.values);
+}
+export type SessionType = (typeof SessionTypeObject)[keyof typeof SessionTypeObject];
 export interface Settings extends Entity, Parsable {
     /**
      * The conditionalAccess property
@@ -9307,6 +9885,160 @@ export interface WebCategory extends Parsable, RuleDestination {
 }
 export interface WebCategoryFilteringRule extends FilteringRule, Parsable {
 }
+export interface WebFilteringAction extends AdditionalDataHolder, BackedModel, Parsable {
+    /**
+     * Stores model information.
+     */
+    backingStoreEnabled?: boolean | null;
+    /**
+     * The OdataType property
+     */
+    odataType?: string | null;
+}
+export interface WebFilteringActionAllow extends Parsable, WebFilteringAction {
+}
+export interface WebFilteringActionBlock extends Parsable, WebFilteringAction {
+}
+export interface WebFilteringDestinationMatching extends AdditionalDataHolder, BackedModel, Parsable {
+    /**
+     * Stores model information.
+     */
+    backingStoreEnabled?: boolean | null;
+    /**
+     * The HTTP request method to match. This flagged enumeration allows multiple members to be selected simultaneously. The possible values are: get, post, patch, put, delete, unknownFutureValue.
+     */
+    httpRequestMethod?: HttpRequestMethod[] | null;
+    /**
+     * The OdataType property
+     */
+    odataType?: string | null;
+    /**
+     * The URL or web category destinations to match.
+     */
+    targets?: WebFilteringDestinationTarget[] | null;
+}
+export interface WebFilteringDestinationTarget extends AdditionalDataHolder, BackedModel, Parsable {
+    /**
+     * Stores model information.
+     */
+    backingStoreEnabled?: boolean | null;
+    /**
+     * The OdataType property
+     */
+    odataType?: string | null;
+}
+export interface WebFilteringMatchingConditions extends AdditionalDataHolder, BackedModel, Parsable {
+    /**
+     * Stores model information.
+     */
+    backingStoreEnabled?: boolean | null;
+    /**
+     * The destination criteria to match.
+     */
+    destinations?: WebFilteringDestinationMatching | null;
+    /**
+     * The OdataType property
+     */
+    odataType?: string | null;
+    /**
+     * The source session criteria to match.
+     */
+    sources?: WebFilteringSourceMatching | null;
+}
+export interface WebFilteringPolicy extends Parsable, Policy {
+    /**
+     * The date and time when the web filtering policy was last modified. Read-only.
+     */
+    lastModifiedDateTime?: Date | null;
+    /**
+     * The settings property
+     */
+    settings?: WebFilteringPolicySettings | null;
+}
+export interface WebFilteringPolicyCollectionResponse extends BaseCollectionPaginationCountResponse, Parsable {
+    /**
+     * The value property
+     */
+    value?: WebFilteringPolicy[] | null;
+}
+export interface WebFilteringPolicyLink extends Parsable, PolicyLink {
+}
+export interface WebFilteringPolicySettings extends AdditionalDataHolder, BackedModel, Parsable {
+    /**
+     * Stores model information.
+     */
+    backingStoreEnabled?: boolean | null;
+    /**
+     * The defaultAction property
+     */
+    defaultAction?: WebFilteringAction | null;
+    /**
+     * The OdataType property
+     */
+    odataType?: string | null;
+}
+export interface WebFilteringRule extends Parsable, PolicyRule {
+    /**
+     * The action property
+     */
+    action?: WebFilteringAction | null;
+    /**
+     * The description of the web filtering rule.
+     */
+    description?: string | null;
+    /**
+     * The matchingConditions property
+     */
+    matchingConditions?: WebFilteringMatchingConditions | null;
+    /**
+     * The processing order of the rule within its policy. Rules with lower values are evaluated first.
+     */
+    priority?: number | null;
+    /**
+     * The settings property
+     */
+    settings?: WebFilteringRuleSettings | null;
+}
+export interface WebFilteringRuleSettings extends AdditionalDataHolder, BackedModel, Parsable {
+    /**
+     * Stores model information.
+     */
+    backingStoreEnabled?: boolean | null;
+    /**
+     * The OdataType property
+     */
+    odataType?: string | null;
+    /**
+     * The status property
+     */
+    status?: SecurityRuleStatus | null;
+}
+export interface WebFilteringSourceMatching extends AdditionalDataHolder, BackedModel, Parsable {
+    /**
+     * Stores model information.
+     */
+    backingStoreEnabled?: boolean | null;
+    /**
+     * The OdataType property
+     */
+    odataType?: string | null;
+    /**
+     * The type of session to match. This flagged enumeration allows multiple members to be selected simultaneously. The possible values are: user, agent, unknownFutureValue.
+     */
+    sessionType?: SessionType[] | null;
+}
+export interface WebFilteringUrlDestination extends Parsable, WebFilteringDestinationTarget {
+    /**
+     * The URLs to match.
+     */
+    values?: string[] | null;
+}
+export interface WebFilteringWebCategoryDestination extends Parsable, WebFilteringDestinationTarget {
+    /**
+     * The web category identifiers to match.
+     */
+    values?: string[] | null;
+}
 export const AccessTypeObject = {
     QuickAccess: "quickAccess",
     PrivateAccess: "privateAccess",
@@ -9460,6 +10192,14 @@ export const HttpMethodObject = {
     Connect: "connect",
     Patch: "patch",
     Trace: "trace",
+    UnknownFutureValue: "unknownFutureValue",
+} as const;
+export const HttpRequestMethodObject = {
+    Get: "get",
+    Post: "post",
+    Patch: "patch",
+    Put: "put",
+    Delete: "delete",
     UnknownFutureValue: "unknownFutureValue",
 } as const;
 export const IkeEncryptionObject = {
@@ -9674,6 +10414,11 @@ export const SecurityRuleStatusObject = {
     Enabled: "enabled",
     Disabled: "disabled",
     ReportOnly: "reportOnly",
+    UnknownFutureValue: "unknownFutureValue",
+} as const;
+export const SessionTypeObject = {
+    User: "user",
+    Agent: "agent",
     UnknownFutureValue: "unknownFutureValue",
 } as const;
 export const StatusObject = {

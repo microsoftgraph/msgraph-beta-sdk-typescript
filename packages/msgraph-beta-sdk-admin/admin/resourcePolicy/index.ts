@@ -61,7 +61,7 @@ export interface ResourcePolicyRequestBuilder extends BaseRequestBuilder<Resourc
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<void>;
     /**
-     * Get resourcePolicy from admin
+     * The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyRoot>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
@@ -82,7 +82,7 @@ export interface ResourcePolicyRequestBuilder extends BaseRequestBuilder<Resourc
      */
      toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Get resourcePolicy from admin
+     * The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -96,7 +96,7 @@ export interface ResourcePolicyRequestBuilder extends BaseRequestBuilder<Resourc
      toPatchRequestInformation(body: ResourcePolicyRoot, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get resourcePolicy from admin
+ * The resource policy definitions, assignments, configuration, and evaluation functionality.
  */
 export interface ResourcePolicyRequestBuilderGetQueryParameters {
     /**

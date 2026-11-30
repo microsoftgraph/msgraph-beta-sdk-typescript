@@ -40,21 +40,22 @@ export interface RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetRe
  */
 export interface RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilder extends BaseRequestBuilder<RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilder> {
     /**
-     * Invoke function retrieveUserSettingsPersistenceProfiles
+     * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-retrieveusersettingspersistenceprofiles?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetQueryParameters> | undefined) : Promise<RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse | undefined>;
     /**
-     * Invoke function retrieveUserSettingsPersistenceProfiles
+     * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Invoke function retrieveUserSettingsPersistenceProfiles
+ * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
  */
 export interface RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetQueryParameters {
     /**

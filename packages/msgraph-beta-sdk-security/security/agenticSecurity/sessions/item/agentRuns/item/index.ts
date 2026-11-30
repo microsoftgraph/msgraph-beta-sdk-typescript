@@ -6,18 +6,12 @@ import { createAgentRunFromDiscriminatorValue, type AgentRun } from '@microsoft/
 // @ts-ignore
 import { createODataErrorFromDiscriminatorValue, type ODataError } from '@microsoft/msgraph-beta-sdk/models/oDataErrors/index.js';
 // @ts-ignore
-import { MessagesRequestBuilderNavigationMetadata, MessagesRequestBuilderRequestsMetadata, type MessagesRequestBuilder } from './messages/index.js';
-// @ts-ignore
-import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
+import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
 
 /**
  * Provides operations to manage the agentRuns property of the microsoft.graph.investigationSession entity.
  */
 export interface AgentRunItemRequestBuilder extends BaseRequestBuilder<AgentRunItemRequestBuilder> {
-    /**
-     * Provides operations to manage the messages property of the microsoft.graph.agentRun entity.
-     */
-    get messages(): MessagesRequestBuilder;
     /**
      * Get an agent run and its processing status. This operation uses the agentRun resource. List the session's agent runs to find the run id. Use that value unchanged with the same parent session identifier; the embedded agent object's key isn't the run identifier. Use this method to inspect one agent's execution. For the overall playbook state, get the parent session rather than inferring it from an individual run.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
@@ -56,15 +50,6 @@ export const AgentRunItemRequestBuilderUriTemplate = "{+baseurl}/security/agenti
 const AgentRunItemRequestBuilderGetQueryParametersMapper: Record<string, string> = {
     "expand": "%24expand",
     "select": "%24select",
-};
-/**
- * Metadata for all the navigation properties in the request builder.
- */
-export const AgentRunItemRequestBuilderNavigationMetadata: Record<Exclude<keyof AgentRunItemRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
-    messages: {
-        requestsMetadata: MessagesRequestBuilderRequestsMetadata,
-        navigationMetadata: MessagesRequestBuilderNavigationMetadata,
-    },
 };
 /**
  * Metadata for all the requests in the request builder.

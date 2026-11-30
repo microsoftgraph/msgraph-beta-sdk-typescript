@@ -27,28 +27,30 @@ export interface DefinitionsRequestBuilder extends BaseRequestBuilder<Definition
      */
      byResourcePolicyDefinitionUniqueName(resourcePolicyDefinitionUniqueName: string) : ResourcePolicyDefinitionUniqueNameItemRequestBuilder;
     /**
-     * Get definitions from admin
+     * Get the customer-authored resourcePolicyDefinition objects in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyDefinitionCollectionResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicyroot-list-definitions?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<DefinitionsRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyDefinitionCollectionResponse | undefined>;
     /**
-     * Create new navigation property to definitions for admin
+     * Create a new resourcePolicyDefinition object. Supply a customer-authored Rego policy as JSON or plain text. For JSON requests, supply uniqueName and the JSON-escaped Rego text in rule.policy. For plain-text create requests, supply the Rego policy as the entire body; the service derives uniqueName from the package name. The service extracts the definition's unique name and semantic version from the Rego package name, and its descriptive metadata, parameter schema, and applicability information from metadata. Microsoft-authored built-in definitions are read-only. Creating a definition doesn't activate it. To apply the policy, create a resourcePolicyAssignment that references a specific definition version and specifies parameter values, enabled status, and enforcement mode. For policy structure, metadata, parameters, and examples, see Author policies with Rego.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyDefinition>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicydefinition-create?view=graph-rest-beta|Find more info here}
      */
      post(body: ResourcePolicyDefinition, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ResourcePolicyDefinition | undefined>;
     /**
-     * Get definitions from admin
+     * Get the customer-authored resourcePolicyDefinition objects in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<DefinitionsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
     /**
-     * Create new navigation property to definitions for admin
+     * Create a new resourcePolicyDefinition object. Supply a customer-authored Rego policy as JSON or plain text. For JSON requests, supply uniqueName and the JSON-escaped Rego text in rule.policy. For plain-text create requests, supply the Rego policy as the entire body; the service derives uniqueName from the package name. The service extracts the definition's unique name and semantic version from the Rego package name, and its descriptive metadata, parameter schema, and applicability information from metadata. Microsoft-authored built-in definitions are read-only. Creating a definition doesn't activate it. To apply the policy, create a resourcePolicyAssignment that references a specific definition version and specifies parameter values, enabled status, and enforcement mode. For policy structure, metadata, parameters, and examples, see Author policies with Rego.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
@@ -56,7 +58,7 @@ export interface DefinitionsRequestBuilder extends BaseRequestBuilder<Definition
      toPostRequestInformation(body: ResourcePolicyDefinition, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get definitions from admin
+ * Get the customer-authored resourcePolicyDefinition objects in the tenant.
  */
 export interface DefinitionsRequestBuilderGetQueryParameters {
     /**

@@ -27,21 +27,22 @@ export interface BuiltInDefinitionsRequestBuilder extends BaseRequestBuilder<Bui
      */
      byResourcePolicyDefinitionUniqueName(resourcePolicyDefinitionUniqueName: string) : ResourcePolicyDefinitionUniqueNameItemRequestBuilder;
     /**
-     * Get builtInDefinitions from admin
+     * Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyDefinitionCollectionResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicyroot-list-builtindefinitions?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<BuiltInDefinitionsRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyDefinitionCollectionResponse | undefined>;
     /**
-     * Get builtInDefinitions from admin
+     * Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<BuiltInDefinitionsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Get builtInDefinitions from admin
+ * Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
  */
 export interface BuiltInDefinitionsRequestBuilderGetQueryParameters {
     /**

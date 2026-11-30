@@ -27,21 +27,22 @@ export interface ResourcePolicyRequestBuilder extends BaseRequestBuilder<Resourc
      */
      byResourcePolicyEvaluationEventId(resourcePolicyEvaluationEventId: string) : ResourcePolicyEvaluationEventItemRequestBuilder;
     /**
-     * Get resourcePolicy from auditLogs
+     * Get a list of resourcePolicyEvaluationEvent objects that represent Entra Resource Policy (ERP) evaluation audit events for Microsoft Graph requests. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyEvaluationEventCollectionResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/auditlogroot-list-resourcepolicy?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<ResourcePolicyRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyEvaluationEventCollectionResponse | undefined>;
     /**
-     * Get resourcePolicy from auditLogs
+     * Get a list of resourcePolicyEvaluationEvent objects that represent Entra Resource Policy (ERP) evaluation audit events for Microsoft Graph requests. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<ResourcePolicyRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Get resourcePolicy from auditLogs
+ * Get a list of resourcePolicyEvaluationEvent objects that represent Entra Resource Policy (ERP) evaluation audit events for Microsoft Graph requests. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
  */
 export interface ResourcePolicyRequestBuilderGetQueryParameters {
     /**
