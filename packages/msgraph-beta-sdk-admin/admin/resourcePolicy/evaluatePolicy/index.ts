@@ -89,15 +89,16 @@ export interface EvaluatePolicyPostRequestBody extends AdditionalDataHolder, Bac
  */
 export interface EvaluatePolicyRequestBuilder extends BaseRequestBuilder<EvaluatePolicyRequestBuilder> {
     /**
-     * Invoke action evaluatePolicy
+     * Evaluate an inline Rego policy for a supplied API request using resourcePolicyRoot. This action doesn't perform the simulated API request. The reported effect and whether the request would be blocked are returned separately. Policy loading or evaluation errors can appear in the errorDetails property of entries in the details collection even when isResultDetailed is false.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<PoliciesEvaluationResult>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicyroot-evaluatepolicy?view=graph-rest-beta|Find more info here}
      */
      post(body: EvaluatePolicyPostRequestBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<PoliciesEvaluationResult | undefined>;
     /**
-     * Invoke action evaluatePolicy
+     * Evaluate an inline Rego policy for a supplied API request using resourcePolicyRoot. This action doesn't perform the simulated API request. The reported effect and whether the request would be blocked are returned separately. Policy loading or evaluation errors can appear in the errorDetails property of entries in the details collection even when isResultDetailed is false.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

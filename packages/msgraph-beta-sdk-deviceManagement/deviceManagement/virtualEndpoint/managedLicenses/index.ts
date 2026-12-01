@@ -10,6 +10,10 @@ import { CountRequestBuilderRequestsMetadata, type CountRequestBuilder } from '.
 // @ts-ignore
 import { CloudPcManagedLicenseItemRequestBuilderRequestsMetadata, type CloudPcManagedLicenseItemRequestBuilder } from './item/index.js';
 // @ts-ignore
+import { RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilderRequestsMetadata, type RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder } from './retrieveManagedLicenseOperationWithOperationRequestId/index.js';
+// @ts-ignore
+import { SubmitManagedLicenseOperationRequestBuilderRequestsMetadata, type SubmitManagedLicenseOperationRequestBuilder } from './submitManagedLicenseOperation/index.js';
+// @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
 
 /**
@@ -20,6 +24,10 @@ export interface ManagedLicensesRequestBuilder extends BaseRequestBuilder<Manage
      * Provides operations to count the resources in the collection.
      */
     get count(): CountRequestBuilder;
+    /**
+     * Provides operations to call the submitManagedLicenseOperation method.
+     */
+    get submitManagedLicenseOperation(): SubmitManagedLicenseOperationRequestBuilder;
     /**
      * Provides operations to manage the managedLicenses property of the microsoft.graph.virtualEndpoint entity.
      * @param cloudPcManagedLicenseId The unique identifier of cloudPcManagedLicense
@@ -42,6 +50,12 @@ export interface ManagedLicensesRequestBuilder extends BaseRequestBuilder<Manage
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
      */
      post(body: CloudPcManagedLicense, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<CloudPcManagedLicense | undefined>;
+    /**
+     * Provides operations to call the retrieveManagedLicenseOperation method.
+     * @param operationRequestId Usage: operationRequestId='{operationRequestId}'
+     * @returns {RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder}
+     */
+     retrieveManagedLicenseOperationWithOperationRequestId(operationRequestId: string | undefined) : RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder;
     /**
      * Get information about cloudPcManagedLicense objects that the Cloud PC service manages directly.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
@@ -118,8 +132,15 @@ export const ManagedLicensesRequestBuilderNavigationMetadata: Record<Exclude<key
         requestsMetadata: CloudPcManagedLicenseItemRequestBuilderRequestsMetadata,
         pathParametersMappings: ["cloudPcManagedLicense%2Did"],
     },
+    retrieveManagedLicenseOperationWithOperationRequestId: {
+        requestsMetadata: RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilderRequestsMetadata,
+        pathParametersMappings: ["operationRequestId"],
+    },
     count: {
         requestsMetadata: CountRequestBuilderRequestsMetadata,
+    },
+    submitManagedLicenseOperation: {
+        requestsMetadata: SubmitManagedLicenseOperationRequestBuilderRequestsMetadata,
     },
 };
 /**

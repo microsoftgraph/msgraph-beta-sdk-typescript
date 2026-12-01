@@ -6961,6 +6961,24 @@ export function createHuntingRowResultFromDiscriminatorValue(parseNode: ParseNod
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {HuntingSavedFunctionCollectionResponse}
+ */
+// @ts-ignore
+export function createHuntingSavedFunctionCollectionResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoHuntingSavedFunctionCollectionResponse;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {HuntingSavedFunction}
+ */
+// @ts-ignore
+export function createHuntingSavedFunctionFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoHuntingSavedFunction;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {HuntingSchemaBuiltInFunction}
  */
 // @ts-ignore
@@ -16845,6 +16863,42 @@ export function deserializeIntoHuntingRowResult(huntingRowResult: Partial<Huntin
 }
 /**
  * The deserialization information for the current model
+ * @param HuntingSavedFunction The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoHuntingSavedFunction(huntingSavedFunction: Partial<HuntingSavedFunction> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoEntity(huntingSavedFunction),
+        "body": n => { huntingSavedFunction.body = n.getStringValue(); },
+        "createdBy": n => { huntingSavedFunction.createdBy = n.getStringValue(); },
+        "description": n => { huntingSavedFunction.description = n.getStringValue(); },
+        "functionType": n => { huntingSavedFunction.functionType = n.getEnumValue<HuntingFunctionType>(HuntingFunctionTypeObject); },
+        "inputParameters": n => { huntingSavedFunction.inputParameters = n.getCollectionOfObjectValues<HuntingSchemaFunctionParameter>(createHuntingSchemaFunctionParameterFromDiscriminatorValue); },
+        "isReadOnly": n => { huntingSavedFunction.isReadOnly = n.getBooleanValue(); },
+        "isShared": n => { huntingSavedFunction.isShared = n.getBooleanValue(); },
+        "lastModifiedBy": n => { huntingSavedFunction.lastModifiedBy = n.getStringValue(); },
+        "lastModifiedDateTime": n => { huntingSavedFunction.lastModifiedDateTime = n.getDateValue(); },
+        "name": n => { huntingSavedFunction.name = n.getStringValue(); },
+        "outputColumns": n => { huntingSavedFunction.outputColumns = n.getCollectionOfObjectValues<HuntingSchemaTableColumn>(createHuntingSchemaTableColumnFromDiscriminatorValue); },
+        "path": n => { huntingSavedFunction.path = n.getStringValue(); },
+        "resourceId": n => { huntingSavedFunction.resourceId = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param HuntingSavedFunctionCollectionResponse The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoHuntingSavedFunctionCollectionResponse(huntingSavedFunctionCollectionResponse: Partial<HuntingSavedFunctionCollectionResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoBaseCollectionPaginationCountResponse(huntingSavedFunctionCollectionResponse),
+        "value": n => { huntingSavedFunctionCollectionResponse.value = n.getCollectionOfObjectValues<HuntingSavedFunction>(createHuntingSavedFunctionFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param HuntingSchemaBuiltInFunction The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -25755,6 +25809,7 @@ export interface HostTrackerCollectionResponse extends BaseCollectionPaginationC
  */
 export interface HrSignalAuditRecord extends AuditData, Parsable {
 }
+export type HuntingFunctionType = (typeof HuntingFunctionTypeObject)[keyof typeof HuntingFunctionTypeObject];
 export interface HuntingQueryResults extends AdditionalDataHolder, BackedModel, Parsable {
     /**
      * Stores model information.
@@ -25785,6 +25840,66 @@ export interface HuntingRowResult extends AdditionalDataHolder, BackedModel, Par
 }
 export type HuntingRuleErrorCode = (typeof HuntingRuleErrorCodeObject)[keyof typeof HuntingRuleErrorCodeObject];
 export type HuntingRuleRunStatus = (typeof HuntingRuleRunStatusObject)[keyof typeof HuntingRuleRunStatusObject];
+export interface HuntingSavedFunction extends Entity, Parsable {
+    /**
+     * The body property
+     */
+    body?: string | null;
+    /**
+     * The createdBy property
+     */
+    createdBy?: string | null;
+    /**
+     * The description property
+     */
+    description?: string | null;
+    /**
+     * The functionType property
+     */
+    functionType?: HuntingFunctionType | null;
+    /**
+     * The inputParameters property
+     */
+    inputParameters?: HuntingSchemaFunctionParameter[] | null;
+    /**
+     * The isReadOnly property
+     */
+    isReadOnly?: boolean | null;
+    /**
+     * The isShared property
+     */
+    isShared?: boolean | null;
+    /**
+     * The lastModifiedBy property
+     */
+    lastModifiedBy?: string | null;
+    /**
+     * The lastModifiedDateTime property
+     */
+    lastModifiedDateTime?: Date | null;
+    /**
+     * The name property
+     */
+    name?: string | null;
+    /**
+     * The outputColumns property
+     */
+    outputColumns?: HuntingSchemaTableColumn[] | null;
+    /**
+     * The path property
+     */
+    path?: string | null;
+    /**
+     * The resourceId property
+     */
+    resourceId?: string | null;
+}
+export interface HuntingSavedFunctionCollectionResponse extends BaseCollectionPaginationCountResponse, Parsable {
+    /**
+     * The value property
+     */
+    value?: HuntingSavedFunction[] | null;
+}
 export interface HuntingSchemaBuiltInFunction extends AdditionalDataHolder, BackedModel, Parsable {
     /**
      * Stores model information.
@@ -35866,6 +35981,36 @@ export function serializeHuntingRowResult(writer: SerializationWriter, huntingRo
 }
 /**
  * Serializes information the current object
+ * @param HuntingSavedFunction The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeHuntingSavedFunction(writer: SerializationWriter, huntingSavedFunction: Partial<HuntingSavedFunction> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!huntingSavedFunction || isSerializingDerivedType) { return; }
+    serializeEntity(writer, huntingSavedFunction, isSerializingDerivedType)
+    writer.writeStringValue("body", huntingSavedFunction.body);
+    writer.writeStringValue("description", huntingSavedFunction.description);
+    writer.writeEnumValue<HuntingFunctionType>("functionType", huntingSavedFunction.functionType);
+    writer.writeCollectionOfObjectValues<HuntingSchemaFunctionParameter>("inputParameters", huntingSavedFunction.inputParameters, serializeHuntingSchemaFunctionParameter);
+    writer.writeBooleanValue("isShared", huntingSavedFunction.isShared);
+    writer.writeStringValue("name", huntingSavedFunction.name);
+    writer.writeStringValue("path", huntingSavedFunction.path);
+}
+/**
+ * Serializes information the current object
+ * @param HuntingSavedFunctionCollectionResponse The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeHuntingSavedFunctionCollectionResponse(writer: SerializationWriter, huntingSavedFunctionCollectionResponse: Partial<HuntingSavedFunctionCollectionResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!huntingSavedFunctionCollectionResponse || isSerializingDerivedType) { return; }
+    serializeBaseCollectionPaginationCountResponse(writer, huntingSavedFunctionCollectionResponse, isSerializingDerivedType)
+    writer.writeCollectionOfObjectValues<HuntingSavedFunction>("value", huntingSavedFunctionCollectionResponse.value, serializeHuntingSavedFunction);
+}
+/**
+ * Serializes information the current object
  * @param HuntingSchemaBuiltInFunction The instance to serialize from.
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
@@ -45214,6 +45359,13 @@ export const HostReputationRuleSeverityObject = {
     Low: "low",
     Medium: "medium",
     High: "high",
+    UnknownFutureValue: "unknownFutureValue",
+} as const;
+export const HuntingFunctionTypeObject = {
+    DefenderBuiltinFunction: "defenderBuiltinFunction",
+    LogAnalyticsBuiltinFunction: "logAnalyticsBuiltinFunction",
+    DefenderSavedFunction: "defenderSavedFunction",
+    LogAnalyticsSavedFunction: "logAnalyticsSavedFunction",
     UnknownFutureValue: "unknownFutureValue",
 } as const;
 export const HuntingRuleErrorCodeObject = {

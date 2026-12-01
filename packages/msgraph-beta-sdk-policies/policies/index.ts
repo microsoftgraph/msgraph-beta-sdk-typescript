@@ -14,6 +14,8 @@ import { AdminConsentRequestPolicyRequestBuilderRequestsMetadata, type AdminCons
 // @ts-ignore
 import { AppManagementPoliciesRequestBuilderNavigationMetadata, AppManagementPoliciesRequestBuilderRequestsMetadata, type AppManagementPoliciesRequestBuilder } from './appManagementPolicies/index.js';
 // @ts-ignore
+import { AuthenticationFeatureTogglePolicyRequestBuilderRequestsMetadata, type AuthenticationFeatureTogglePolicyRequestBuilder } from './authenticationFeatureTogglePolicy/index.js';
+// @ts-ignore
 import { AuthenticationFlowsPolicyRequestBuilderRequestsMetadata, type AuthenticationFlowsPolicyRequestBuilder } from './authenticationFlowsPolicy/index.js';
 // @ts-ignore
 import { AuthenticationMethodsPolicyRequestBuilderNavigationMetadata, AuthenticationMethodsPolicyRequestBuilderRequestsMetadata, type AuthenticationMethodsPolicyRequestBuilder } from './authenticationMethodsPolicy/index.js';
@@ -94,6 +96,10 @@ export interface PoliciesRequestBuilder extends BaseRequestBuilder<PoliciesReque
      * Provides operations to manage the appManagementPolicies property of the microsoft.graph.policyRoot entity.
      */
     get appManagementPolicies(): AppManagementPoliciesRequestBuilder;
+    /**
+     * Provides operations to manage the authenticationFeatureTogglePolicy property of the microsoft.graph.policyRoot entity.
+     */
+    get authenticationFeatureTogglePolicy(): AuthenticationFeatureTogglePolicyRequestBuilder;
     /**
      * Provides operations to manage the authenticationFlowsPolicy property of the microsoft.graph.policyRoot entity.
      */
@@ -280,6 +286,9 @@ export const PoliciesRequestBuilderNavigationMetadata: Record<Exclude<keyof Poli
     appManagementPolicies: {
         requestsMetadata: AppManagementPoliciesRequestBuilderRequestsMetadata,
         navigationMetadata: AppManagementPoliciesRequestBuilderNavigationMetadata,
+    },
+    authenticationFeatureTogglePolicy: {
+        requestsMetadata: AuthenticationFeatureTogglePolicyRequestBuilderRequestsMetadata,
     },
     authenticationFlowsPolicy: {
         requestsMetadata: AuthenticationFlowsPolicyRequestBuilderRequestsMetadata,

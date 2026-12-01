@@ -10,6 +10,10 @@ import { CountRequestBuilderRequestsMetadata, type CountRequestBuilder } from '.
 // @ts-ignore
 import { PrintJobItemRequestBuilderNavigationMetadata, PrintJobItemRequestBuilderRequestsMetadata, type PrintJobItemRequestBuilder } from './item/index.js';
 // @ts-ignore
+import { ReleaseRequestBuilderRequestsMetadata, type ReleaseRequestBuilder } from './release/index.js';
+// @ts-ignore
+import { ReleaseWaitRequestBuilderRequestsMetadata, type ReleaseWaitRequestBuilder } from './releaseWait/index.js';
+// @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
 
 /**
@@ -21,6 +25,16 @@ export interface JobsRequestBuilder extends BaseRequestBuilder<JobsRequestBuilde
      * @deprecated The printerShares navigation property is deprecated and will stop returning data on July 31, 2023. Please use the shares navigation property instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31
      */
     get count(): CountRequestBuilder;
+    /**
+     * Provides operations to call the release method.
+     * @deprecated The printerShares navigation property is deprecated and will stop returning data on July 31, 2023. Please use the shares navigation property instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31
+     */
+    get release(): ReleaseRequestBuilder;
+    /**
+     * Provides operations to call the releaseWait method.
+     * @deprecated The printerShares navigation property is deprecated and will stop returning data on July 31, 2023. Please use the shares navigation property instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31
+     */
+    get releaseWait(): ReleaseWaitRequestBuilder;
     /**
      * Provides operations to manage the jobs property of the microsoft.graph.printerBase entity.
      * @param printJobId The unique identifier of printJob
@@ -126,6 +140,12 @@ export const JobsRequestBuilderNavigationMetadata: Record<Exclude<keyof JobsRequ
     },
     count: {
         requestsMetadata: CountRequestBuilderRequestsMetadata,
+    },
+    release: {
+        requestsMetadata: ReleaseRequestBuilderRequestsMetadata,
+    },
+    releaseWait: {
+        requestsMetadata: ReleaseWaitRequestBuilderRequestsMetadata,
     },
 };
 /**

@@ -12,6 +12,8 @@ import { ConfigurationSnapshotJobsRequestBuilderNavigationMetadata, Configuratio
 // @ts-ignore
 import { ConfigurationSnapshotsRequestBuilderNavigationMetadata, ConfigurationSnapshotsRequestBuilderRequestsMetadata, type ConfigurationSnapshotsRequestBuilder } from './configurationSnapshots/index.js';
 // @ts-ignore
+import { ConfigurationTemplatesRequestBuilderNavigationMetadata, ConfigurationTemplatesRequestBuilderRequestsMetadata, type ConfigurationTemplatesRequestBuilder } from './configurationTemplates/index.js';
+// @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata } from '@microsoft/kiota-abstractions';
 
 /**
@@ -38,6 +40,10 @@ export interface ConfigurationManagementRequestBuilder extends BaseRequestBuilde
      * Provides operations to manage the configurationSnapshots property of the microsoft.graph.configurationManagement entity.
      */
     get configurationSnapshots(): ConfigurationSnapshotsRequestBuilder;
+    /**
+     * Provides operations to manage the configurationTemplates property of the microsoft.graph.configurationManagement entity.
+     */
+    get configurationTemplates(): ConfigurationTemplatesRequestBuilder;
 }
 /**
  * Uri template for the request builder.
@@ -66,6 +72,10 @@ export const ConfigurationManagementRequestBuilderNavigationMetadata: Record<Exc
     configurationSnapshots: {
         requestsMetadata: ConfigurationSnapshotsRequestBuilderRequestsMetadata,
         navigationMetadata: ConfigurationSnapshotsRequestBuilderNavigationMetadata,
+    },
+    configurationTemplates: {
+        requestsMetadata: ConfigurationTemplatesRequestBuilderRequestsMetadata,
+        navigationMetadata: ConfigurationTemplatesRequestBuilderNavigationMetadata,
     },
 };
 /* tslint:enable */

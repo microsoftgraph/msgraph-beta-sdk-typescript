@@ -12,8 +12,6 @@ import { CancelRequestBuilderRequestsMetadata, type CancelRequestBuilder } from 
 // @ts-ignore
 import { InputsRequestBuilderNavigationMetadata, InputsRequestBuilderRequestsMetadata, type InputsRequestBuilder } from './inputs/index.js';
 // @ts-ignore
-import { MessagesRequestBuilderNavigationMetadata, MessagesRequestBuilderRequestsMetadata, type MessagesRequestBuilder } from './messages/index.js';
-// @ts-ignore
 import { OutputsRequestBuilderNavigationMetadata, OutputsRequestBuilderRequestsMetadata, type OutputsRequestBuilder } from './outputs/index.js';
 // @ts-ignore
 import { PlaybookDefinitionRequestBuilderRequestsMetadata, type PlaybookDefinitionRequestBuilder } from './playbookDefinition/index.js';
@@ -36,10 +34,6 @@ export interface InvestigationSessionItemRequestBuilder extends BaseRequestBuild
      * Provides operations to manage the inputs property of the microsoft.graph.investigationSession entity.
      */
     get inputs(): InputsRequestBuilder;
-    /**
-     * Provides operations to manage the messages property of the microsoft.graph.investigationSession entity.
-     */
-    get messages(): MessagesRequestBuilder;
     /**
      * Provides operations to manage the outputs property of the microsoft.graph.investigationSession entity.
      */
@@ -101,10 +95,6 @@ export const InvestigationSessionItemRequestBuilderNavigationMetadata: Record<Ex
     inputs: {
         requestsMetadata: InputsRequestBuilderRequestsMetadata,
         navigationMetadata: InputsRequestBuilderNavigationMetadata,
-    },
-    messages: {
-        requestsMetadata: MessagesRequestBuilderRequestsMetadata,
-        navigationMetadata: MessagesRequestBuilderNavigationMetadata,
     },
     outputs: {
         requestsMetadata: OutputsRequestBuilderRequestsMetadata,

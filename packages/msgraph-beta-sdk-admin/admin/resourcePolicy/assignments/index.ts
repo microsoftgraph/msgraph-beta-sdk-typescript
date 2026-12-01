@@ -27,28 +27,30 @@ export interface AssignmentsRequestBuilder extends BaseRequestBuilder<Assignment
      */
      byResourcePolicyAssignmentUniqueName(resourcePolicyAssignmentUniqueName: string) : ResourcePolicyAssignmentUniqueNameItemRequestBuilder;
     /**
-     * Get assignments from admin
+     * Get the resourcePolicyAssignment objects in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyAssignmentCollectionResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicyroot-list-assignments?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<AssignmentsRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyAssignmentCollectionResponse | undefined>;
     /**
-     * Create new navigation property to assignments for admin
+     * Create a new resourcePolicyAssignment object.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyAssignment>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicyassignment-create?view=graph-rest-beta|Find more info here}
      */
      post(body: ResourcePolicyAssignment, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ResourcePolicyAssignment | undefined>;
     /**
-     * Get assignments from admin
+     * Get the resourcePolicyAssignment objects in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<AssignmentsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
     /**
-     * Create new navigation property to assignments for admin
+     * Create a new resourcePolicyAssignment object.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
@@ -56,7 +58,7 @@ export interface AssignmentsRequestBuilder extends BaseRequestBuilder<Assignment
      toPostRequestInformation(body: ResourcePolicyAssignment, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get assignments from admin
+ * Get the resourcePolicyAssignment objects in the tenant.
  */
 export interface AssignmentsRequestBuilderGetQueryParameters {
     /**

@@ -23,15 +23,16 @@ export interface BulkCreateUserProfileSnapshotPostRequestBody extends Additional
  */
 export interface BulkCreateUserProfileSnapshotRequestBuilder extends BaseRequestBuilder<BulkCreateUserProfileSnapshotRequestBuilder> {
     /**
-     * Invoke action bulkCreateUserProfileSnapshot
+     * Trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<CloudPcUserProfileBulkActionResult>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkcreateuserprofilesnapshot?view=graph-rest-beta|Find more info here}
      */
      post(body: BulkCreateUserProfileSnapshotPostRequestBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<CloudPcUserProfileBulkActionResult | undefined>;
     /**
-     * Invoke action bulkCreateUserProfileSnapshot
+     * Trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

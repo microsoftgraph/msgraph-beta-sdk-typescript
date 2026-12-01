@@ -6,6 +6,8 @@ import { createRecoveryFromDiscriminatorValue, serializeRecovery, type Recovery 
 // @ts-ignore
 import { createODataErrorFromDiscriminatorValue, type ODataError } from '@microsoft/msgraph-beta-sdk/models/oDataErrors/index.js';
 // @ts-ignore
+import { ConfigurationRequestBuilderRequestsMetadata, type ConfigurationRequestBuilder } from './configuration/index.js';
+// @ts-ignore
 import { JobsRequestBuilderNavigationMetadata, JobsRequestBuilderRequestsMetadata, type JobsRequestBuilder } from './jobs/index.js';
 // @ts-ignore
 import { SnapshotsRequestBuilderNavigationMetadata, SnapshotsRequestBuilderRequestsMetadata, type SnapshotsRequestBuilder } from './snapshots/index.js';
@@ -16,6 +18,10 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
  * Provides operations to manage the recovery property of the microsoft.graph.directory entity.
  */
 export interface RecoveryRequestBuilder extends BaseRequestBuilder<RecoveryRequestBuilder> {
+    /**
+     * Provides operations to manage the configuration property of the microsoft.graph.entraRecoveryServices.recovery entity.
+     */
+    get configuration(): ConfigurationRequestBuilder;
     /**
      * Provides operations to manage the jobs property of the microsoft.graph.entraRecoveryServices.recovery entity.
      */
@@ -93,6 +99,9 @@ const RecoveryRequestBuilderGetQueryParametersMapper: Record<string, string> = {
  * Metadata for all the navigation properties in the request builder.
  */
 export const RecoveryRequestBuilderNavigationMetadata: Record<Exclude<keyof RecoveryRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
+    configuration: {
+        requestsMetadata: ConfigurationRequestBuilderRequestsMetadata,
+    },
     jobs: {
         requestsMetadata: JobsRequestBuilderRequestsMetadata,
         navigationMetadata: JobsRequestBuilderNavigationMetadata,
