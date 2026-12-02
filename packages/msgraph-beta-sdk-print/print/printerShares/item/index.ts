@@ -14,6 +14,8 @@ import { JobsRequestBuilderNavigationMetadata, JobsRequestBuilderRequestsMetadat
 // @ts-ignore
 import { PrinterRequestBuilderRequestsMetadata, type PrinterRequestBuilder } from './printer/index.js';
 // @ts-ignore
+import { PullPrintPrinterRequestBuilderRequestsMetadata, type PullPrintPrinterRequestBuilder } from './pullPrintPrinter/index.js';
+// @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
 
 /**
@@ -40,6 +42,11 @@ export interface PrinterShareItemRequestBuilder extends BaseRequestBuilder<Print
      * @deprecated The printerShares navigation property is deprecated and will stop returning data on July 31, 2023. Please use the shares navigation property instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31
      */
     get printer(): PrinterRequestBuilder;
+    /**
+     * Provides operations to manage the pullPrintPrinter property of the microsoft.graph.printerShare entity.
+     * @deprecated The printerShares navigation property is deprecated and will stop returning data on July 31, 2023. Please use the shares navigation property instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31
+     */
+    get pullPrintPrinter(): PullPrintPrinterRequestBuilder;
     /**
      * Delete navigation property printerShares for print
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
@@ -129,6 +136,9 @@ export const PrinterShareItemRequestBuilderNavigationMetadata: Record<Exclude<ke
     },
     printer: {
         requestsMetadata: PrinterRequestBuilderRequestsMetadata,
+    },
+    pullPrintPrinter: {
+        requestsMetadata: PullPrintPrinterRequestBuilderRequestsMetadata,
     },
 };
 /**

@@ -42,14 +42,15 @@ export interface GetFederatedIdentityCredentialSubjectWithAppIdGetResponse exten
  */
 export interface GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder extends BaseRequestBuilder<GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder> {
     /**
-     * Invoke function getFederatedIdentityCredentialSubject
+     * Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn't set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application's federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<GetFederatedIdentityCredentialSubjectWithAppIdGetResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<GetFederatedIdentityCredentialSubjectWithAppIdGetResponse | undefined>;
     /**
-     * Invoke function getFederatedIdentityCredentialSubject
+     * Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn't set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application's federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

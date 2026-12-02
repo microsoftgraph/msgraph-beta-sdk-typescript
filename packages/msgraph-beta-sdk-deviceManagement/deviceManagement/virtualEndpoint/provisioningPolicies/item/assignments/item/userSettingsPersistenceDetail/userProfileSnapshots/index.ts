@@ -27,10 +27,11 @@ export interface UserProfileSnapshotsRequestBuilder extends BaseRequestBuilder<U
      */
      byCloudPcUserProfileSnapshotId(cloudPcUserProfileSnapshotId: string) : CloudPcUserProfileSnapshotItemRequestBuilder;
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<CloudPcUserProfileSnapshotCollectionResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-list-userprofilesnapshots?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<UserProfileSnapshotsRequestBuilderGetQueryParameters> | undefined) : Promise<CloudPcUserProfileSnapshotCollectionResponse | undefined>;
     /**
@@ -42,7 +43,7 @@ export interface UserProfileSnapshotsRequestBuilder extends BaseRequestBuilder<U
      */
      post(body: CloudPcUserProfileSnapshot, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<CloudPcUserProfileSnapshot | undefined>;
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -56,7 +57,7 @@ export interface UserProfileSnapshotsRequestBuilder extends BaseRequestBuilder<U
      toPostRequestInformation(body: CloudPcUserProfileSnapshot, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get userProfileSnapshots from deviceManagement
+ * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
  */
 export interface UserProfileSnapshotsRequestBuilderGetQueryParameters {
     /**

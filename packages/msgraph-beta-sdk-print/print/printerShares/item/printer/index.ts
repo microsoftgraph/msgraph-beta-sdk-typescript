@@ -13,7 +13,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface PrinterRequestBuilder extends BaseRequestBuilder<PrinterRequestBuilder> {
     /**
-     * The printer that this printer share is related to.
+     * The printer associated with this printer share.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<Printer>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
@@ -21,7 +21,7 @@ export interface PrinterRequestBuilder extends BaseRequestBuilder<PrinterRequest
      */
      get(requestConfiguration?: RequestConfiguration<PrinterRequestBuilderGetQueryParameters> | undefined) : Promise<Printer | undefined>;
     /**
-     * The printer that this printer share is related to.
+     * The printer associated with this printer share.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      * @deprecated The printerShares navigation property is deprecated and will stop returning data on July 31, 2023. Please use the shares navigation property instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31
@@ -29,7 +29,7 @@ export interface PrinterRequestBuilder extends BaseRequestBuilder<PrinterRequest
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<PrinterRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * The printer that this printer share is related to.
+ * The printer associated with this printer share.
  */
 export interface PrinterRequestBuilderGetQueryParameters {
     /**

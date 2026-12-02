@@ -36,6 +36,8 @@ import { FileSecurityProfilesRequestBuilderNavigationMetadata, FileSecurityProfi
 // @ts-ignore
 import { HostSecurityProfilesRequestBuilderNavigationMetadata, HostSecurityProfilesRequestBuilderRequestsMetadata, type HostSecurityProfilesRequestBuilder } from './hostSecurityProfiles/index.js';
 // @ts-ignore
+import { HuntingSavedFunctionsRequestBuilderNavigationMetadata, HuntingSavedFunctionsRequestBuilderRequestsMetadata, type HuntingSavedFunctionsRequestBuilder } from './huntingSavedFunctions/index.js';
+// @ts-ignore
 import { IdentitiesRequestBuilderNavigationMetadata, IdentitiesRequestBuilderRequestsMetadata, type IdentitiesRequestBuilder } from './identities/index.js';
 // @ts-ignore
 import { IncidentsRequestBuilderNavigationMetadata, IncidentsRequestBuilderRequestsMetadata, type IncidentsRequestBuilder } from './incidents/index.js';
@@ -159,6 +161,10 @@ export interface SecurityRequestBuilder extends BaseRequestBuilder<SecurityReque
      * @deprecated The legacy Graph Security API is deprecated and will stop returning data on January 31, 2025. Please use the new Graph Security API. as of 2024-01/Deprecation on 2024-04-10 and will be removed 2026-04-10
      */
     get hostSecurityProfiles(): HostSecurityProfilesRequestBuilder;
+    /**
+     * Provides operations to manage the huntingSavedFunctions property of the microsoft.graph.security entity.
+     */
+    get huntingSavedFunctions(): HuntingSavedFunctionsRequestBuilder;
     /**
      * Provides operations to manage the identities property of the microsoft.graph.security entity.
      */
@@ -388,6 +394,10 @@ export const SecurityRequestBuilderNavigationMetadata: Record<Exclude<keyof Secu
     hostSecurityProfiles: {
         requestsMetadata: HostSecurityProfilesRequestBuilderRequestsMetadata,
         navigationMetadata: HostSecurityProfilesRequestBuilderNavigationMetadata,
+    },
+    huntingSavedFunctions: {
+        requestsMetadata: HuntingSavedFunctionsRequestBuilderRequestsMetadata,
+        navigationMetadata: HuntingSavedFunctionsRequestBuilderNavigationMetadata,
     },
     identities: {
         requestsMetadata: IdentitiesRequestBuilderRequestsMetadata,

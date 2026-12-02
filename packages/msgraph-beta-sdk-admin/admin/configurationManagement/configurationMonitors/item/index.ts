@@ -8,6 +8,8 @@ import { createODataErrorFromDiscriminatorValue, type ODataError } from '@micros
 // @ts-ignore
 import { BaselineRequestBuilderRequestsMetadata, type BaselineRequestBuilder } from './baseline/index.js';
 // @ts-ignore
+import { TemplateRequestBuilderRequestsMetadata, type TemplateRequestBuilder } from './template/index.js';
+// @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
 
 /**
@@ -18,6 +20,10 @@ export interface ConfigurationMonitorItemRequestBuilder extends BaseRequestBuild
      * Provides operations to manage the baseline property of the microsoft.graph.configurationMonitor entity.
      */
     get baseline(): BaselineRequestBuilder;
+    /**
+     * Provides operations to manage the template property of the microsoft.graph.configurationMonitor entity.
+     */
+    get template(): TemplateRequestBuilder;
     /**
      * Delete a configurationMonitor object permanently. When deleted, the configurationMonitor data can't be restored.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
@@ -92,6 +98,9 @@ const ConfigurationMonitorItemRequestBuilderGetQueryParametersMapper: Record<str
 export const ConfigurationMonitorItemRequestBuilderNavigationMetadata: Record<Exclude<keyof ConfigurationMonitorItemRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
     baseline: {
         requestsMetadata: BaselineRequestBuilderRequestsMetadata,
+    },
+    template: {
+        requestsMetadata: TemplateRequestBuilderRequestsMetadata,
     },
 };
 /**

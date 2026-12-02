@@ -37,7 +37,7 @@ export interface ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends Ba
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<void>;
     /**
-     * Get definitions from admin
+     * The deleted definitions retained for 30 days, during which they can be restored.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyDefinition>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
@@ -58,7 +58,7 @@ export interface ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends Ba
      */
      toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Get definitions from admin
+     * The deleted definitions retained for 30 days, during which they can be restored.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -72,7 +72,7 @@ export interface ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends Ba
      toPatchRequestInformation(body: ResourcePolicyDefinition, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get definitions from admin
+ * The deleted definitions retained for 30 days, during which they can be restored.
  */
 export interface ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters {
     /**

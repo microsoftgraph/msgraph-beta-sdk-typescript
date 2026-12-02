@@ -8,7 +8,7 @@ import { createODataErrorFromDiscriminatorValue, type ODataError } from '@micros
 // @ts-ignore
 import { CountRequestBuilderRequestsMetadata, type CountRequestBuilder } from './count/index.js';
 // @ts-ignore
-import { AgentRunItemRequestBuilderNavigationMetadata, AgentRunItemRequestBuilderRequestsMetadata, type AgentRunItemRequestBuilder } from './item/index.js';
+import { AgentRunItemRequestBuilderRequestsMetadata, type AgentRunItemRequestBuilder } from './item/index.js';
 // @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
 
@@ -101,7 +101,6 @@ const AgentRunsRequestBuilderGetQueryParametersMapper: Record<string, string> = 
 export const AgentRunsRequestBuilderNavigationMetadata: Record<Exclude<keyof AgentRunsRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
     byAgentRunId: {
         requestsMetadata: AgentRunItemRequestBuilderRequestsMetadata,
-        navigationMetadata: AgentRunItemRequestBuilderNavigationMetadata,
         pathParametersMappings: ["agentRun%2Did"],
     },
     count: {

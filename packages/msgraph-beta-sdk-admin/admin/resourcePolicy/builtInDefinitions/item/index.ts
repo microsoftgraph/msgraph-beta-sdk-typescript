@@ -31,21 +31,21 @@ export interface ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends Ba
      */
     get restore(): RestoreRequestBuilder;
     /**
-     * Get builtInDefinitions from admin
+     * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyDefinition>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
      */
      get(requestConfiguration?: RequestConfiguration<ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyDefinition | undefined>;
     /**
-     * Get builtInDefinitions from admin
+     * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Get builtInDefinitions from admin
+ * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
  */
 export interface ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters {
     /**

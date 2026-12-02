@@ -14,6 +14,8 @@ import { PrintersRequestBuilderNavigationMetadata, PrintersRequestBuilderRequest
 // @ts-ignore
 import { PrinterSharesRequestBuilderNavigationMetadata, PrinterSharesRequestBuilderRequestsMetadata, type PrinterSharesRequestBuilder } from './printerShares/index.js';
 // @ts-ignore
+import { PullPrintPrintersRequestBuilderNavigationMetadata, PullPrintPrintersRequestBuilderRequestsMetadata, type PullPrintPrintersRequestBuilder } from './pullPrintPrinters/index.js';
+// @ts-ignore
 import { ServicesRequestBuilderNavigationMetadata, ServicesRequestBuilderRequestsMetadata, type ServicesRequestBuilder } from './services/index.js';
 // @ts-ignore
 import { SharesRequestBuilderNavigationMetadata, SharesRequestBuilderRequestsMetadata, type SharesRequestBuilder } from './shares/index.js';
@@ -43,6 +45,10 @@ export interface PrintRequestBuilder extends BaseRequestBuilder<PrintRequestBuil
      * @deprecated The printerShares navigation property is deprecated and will stop returning data on July 31, 2023. Please use the shares navigation property instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31
      */
     get printerShares(): PrinterSharesRequestBuilder;
+    /**
+     * Provides operations to manage the pullPrintPrinters property of the microsoft.graph.print entity.
+     */
+    get pullPrintPrinters(): PullPrintPrintersRequestBuilder;
     /**
      * Provides operations to manage the services property of the microsoft.graph.print entity.
      */
@@ -127,6 +133,10 @@ export const PrintRequestBuilderNavigationMetadata: Record<Exclude<keyof PrintRe
     printerShares: {
         requestsMetadata: PrinterSharesRequestBuilderRequestsMetadata,
         navigationMetadata: PrinterSharesRequestBuilderNavigationMetadata,
+    },
+    pullPrintPrinters: {
+        requestsMetadata: PullPrintPrintersRequestBuilderRequestsMetadata,
+        navigationMetadata: PullPrintPrintersRequestBuilderNavigationMetadata,
     },
     services: {
         requestsMetadata: ServicesRequestBuilderRequestsMetadata,
