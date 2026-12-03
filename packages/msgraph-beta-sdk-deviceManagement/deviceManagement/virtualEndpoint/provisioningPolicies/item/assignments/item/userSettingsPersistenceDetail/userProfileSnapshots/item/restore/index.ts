@@ -42,14 +42,15 @@ export interface RestorePostRequestBody extends AdditionalDataHolder, BackedMode
  */
 export interface RestoreRequestBuilder extends BaseRequestBuilder<RestoreRequestBuilder> {
     /**
-     * Invoke action restore
+     * Restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot's data. Restore can happen within the same policy or across different policies.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/cloudpcuserprofilesnapshot-restore?view=graph-rest-beta|Find more info here}
      */
      post(body: RestorePostRequestBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<void>;
     /**
-     * Invoke action restore
+     * Restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot's data. Restore can happen within the same policy or across different policies.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

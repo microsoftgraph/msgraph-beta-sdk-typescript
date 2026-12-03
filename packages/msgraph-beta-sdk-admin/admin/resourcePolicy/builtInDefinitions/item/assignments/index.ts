@@ -27,21 +27,21 @@ export interface AssignmentsRequestBuilder extends BaseRequestBuilder<Assignment
      */
      byResourcePolicyAssignmentUniqueName(resourcePolicyAssignmentUniqueName: string) : ResourcePolicyAssignmentUniqueNameItemRequestBuilder;
     /**
-     * Get assignments from admin
+     * The assignments for this definition. Read-only. Supports $expand.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyAssignmentCollectionResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
      */
      get(requestConfiguration?: RequestConfiguration<AssignmentsRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyAssignmentCollectionResponse | undefined>;
     /**
-     * Get assignments from admin
+     * The assignments for this definition. Read-only. Supports $expand.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<AssignmentsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Get assignments from admin
+ * The assignments for this definition. Read-only. Supports $expand.
  */
 export interface AssignmentsRequestBuilderGetQueryParameters {
     /**

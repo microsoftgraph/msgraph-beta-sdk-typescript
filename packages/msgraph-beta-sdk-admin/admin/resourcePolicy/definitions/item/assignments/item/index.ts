@@ -13,21 +13,21 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends BaseRequestBuilder<ResourcePolicyAssignmentUniqueNameItemRequestBuilder> {
     /**
-     * Get assignments from admin
+     * The assignments for this definition. Read-only. Supports $expand.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyAssignment>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
      */
      get(requestConfiguration?: RequestConfiguration<ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyAssignment | undefined>;
     /**
-     * Get assignments from admin
+     * The assignments for this definition. Read-only. Supports $expand.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Get assignments from admin
+ * The assignments for this definition. Read-only. Supports $expand.
  */
 export interface ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters {
     /**

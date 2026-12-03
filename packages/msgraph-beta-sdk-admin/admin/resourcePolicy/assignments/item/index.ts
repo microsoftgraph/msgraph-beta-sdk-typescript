@@ -25,7 +25,7 @@ export interface ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends Ba
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<void>;
     /**
-     * Get assignments from admin
+     * The policy assignments in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyAssignment>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
@@ -46,7 +46,7 @@ export interface ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends Ba
      */
      toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Get assignments from admin
+     * The policy assignments in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -60,7 +60,7 @@ export interface ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends Ba
      toPatchRequestInformation(body: ResourcePolicyAssignment, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get assignments from admin
+ * The policy assignments in the tenant.
  */
 export interface ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters {
     /**

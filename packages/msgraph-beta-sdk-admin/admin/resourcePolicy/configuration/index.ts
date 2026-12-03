@@ -21,10 +21,11 @@ export interface ConfigurationRequestBuilder extends BaseRequestBuilder<Configur
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<void>;
     /**
-     * Get configuration from admin
+     * Read the tenant-wide resourcePolicyConfiguration singleton.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyConfiguration>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-get?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<ConfigurationRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyConfiguration | undefined>;
     /**
@@ -34,11 +35,12 @@ export interface ConfigurationRequestBuilder extends BaseRequestBuilder<Configur
      */
      getFederatedIdentityCredentialSubjectWithAppId(appId: string | undefined) : GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder;
     /**
-     * Update the navigation property configuration in admin
+     * Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyConfiguration>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-update?view=graph-rest-beta|Find more info here}
      */
      patch(body: ResourcePolicyConfiguration, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ResourcePolicyConfiguration | undefined>;
     /**
@@ -48,13 +50,13 @@ export interface ConfigurationRequestBuilder extends BaseRequestBuilder<Configur
      */
      toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Get configuration from admin
+     * Read the tenant-wide resourcePolicyConfiguration singleton.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<ConfigurationRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
     /**
-     * Update the navigation property configuration in admin
+     * Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
@@ -62,7 +64,7 @@ export interface ConfigurationRequestBuilder extends BaseRequestBuilder<Configur
      toPatchRequestInformation(body: ResourcePolicyConfiguration, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get configuration from admin
+ * Read the tenant-wide resourcePolicyConfiguration singleton.
  */
 export interface ConfigurationRequestBuilderGetQueryParameters {
     /**

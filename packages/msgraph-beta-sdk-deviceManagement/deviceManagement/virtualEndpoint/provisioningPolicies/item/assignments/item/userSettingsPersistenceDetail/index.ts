@@ -47,18 +47,20 @@ export interface UserSettingsPersistenceDetailRequestBuilder extends BaseRequest
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<void>;
     /**
-     * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+     * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<CloudPCUserSettingsPersistenceDetail>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-get?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<UserSettingsPersistenceDetailRequestBuilderGetQueryParameters> | undefined) : Promise<CloudPCUserSettingsPersistenceDetail | undefined>;
     /**
-     * Update the navigation property userSettingsPersistenceDetail in deviceManagement
+     * Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<CloudPCUserSettingsPersistenceDetail>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-update?view=graph-rest-beta|Find more info here}
      */
      patch(body: CloudPCUserSettingsPersistenceDetail, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<CloudPCUserSettingsPersistenceDetail | undefined>;
     /**
@@ -80,13 +82,13 @@ export interface UserSettingsPersistenceDetailRequestBuilder extends BaseRequest
      */
      toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+     * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<UserSettingsPersistenceDetailRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
     /**
-     * Update the navigation property userSettingsPersistenceDetail in deviceManagement
+     * Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
@@ -94,7 +96,7 @@ export interface UserSettingsPersistenceDetailRequestBuilder extends BaseRequest
      toPatchRequestInformation(body: CloudPCUserSettingsPersistenceDetail, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+ * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
  */
 export interface UserSettingsPersistenceDetailRequestBuilderGetQueryParameters {
     /**

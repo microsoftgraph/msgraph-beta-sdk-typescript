@@ -27,10 +27,11 @@ export interface DefinitionsRequestBuilder extends BaseRequestBuilder<Definition
      */
      byResourcePolicyDefinitionUniqueName(resourcePolicyDefinitionUniqueName: string) : ResourcePolicyDefinitionUniqueNameItemRequestBuilder;
     /**
-     * Get definitions from admin
+     * Get the deleted resourcePolicyDefinition objects retained in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyDefinitionCollectionResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicydeletableroot-list-definitions?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<DefinitionsRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyDefinitionCollectionResponse | undefined>;
     /**
@@ -42,7 +43,7 @@ export interface DefinitionsRequestBuilder extends BaseRequestBuilder<Definition
      */
      post(body: ResourcePolicyDefinition, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ResourcePolicyDefinition | undefined>;
     /**
-     * Get definitions from admin
+     * Get the deleted resourcePolicyDefinition objects retained in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -56,7 +57,7 @@ export interface DefinitionsRequestBuilder extends BaseRequestBuilder<Definition
      toPostRequestInformation(body: ResourcePolicyDefinition, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get definitions from admin
+ * Get the deleted resourcePolicyDefinition objects retained in the tenant.
  */
 export interface DefinitionsRequestBuilderGetQueryParameters {
     /**

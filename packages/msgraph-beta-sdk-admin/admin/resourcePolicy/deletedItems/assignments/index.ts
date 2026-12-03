@@ -27,10 +27,11 @@ export interface AssignmentsRequestBuilder extends BaseRequestBuilder<Assignment
      */
      byResourcePolicyAssignmentUniqueName(resourcePolicyAssignmentUniqueName: string) : ResourcePolicyAssignmentUniqueNameItemRequestBuilder;
     /**
-     * Get assignments from admin
+     * Get the deleted resourcePolicyAssignment objects retained in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ResourcePolicyAssignmentCollectionResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/resourcepolicydeletableroot-list-assignments?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<AssignmentsRequestBuilderGetQueryParameters> | undefined) : Promise<ResourcePolicyAssignmentCollectionResponse | undefined>;
     /**
@@ -42,7 +43,7 @@ export interface AssignmentsRequestBuilder extends BaseRequestBuilder<Assignment
      */
      post(body: ResourcePolicyAssignment, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ResourcePolicyAssignment | undefined>;
     /**
-     * Get assignments from admin
+     * Get the deleted resourcePolicyAssignment objects retained in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -56,7 +57,7 @@ export interface AssignmentsRequestBuilder extends BaseRequestBuilder<Assignment
      toPostRequestInformation(body: ResourcePolicyAssignment, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get assignments from admin
+ * Get the deleted resourcePolicyAssignment objects retained in the tenant.
  */
 export interface AssignmentsRequestBuilderGetQueryParameters {
     /**

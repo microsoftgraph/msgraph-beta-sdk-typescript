@@ -27,15 +27,16 @@ export interface BulkExportUserProfileSnapshotPostRequestBody extends Additional
  */
 export interface BulkExportUserProfileSnapshotRequestBuilder extends BaseRequestBuilder<BulkExportUserProfileSnapshotRequestBuilder> {
     /**
-     * Invoke action bulkExportUserProfileSnapshot
+     * Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<CloudPcUserProfileBulkActionResult>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkexportuserprofilesnapshot?view=graph-rest-beta|Find more info here}
      */
      post(body: BulkExportUserProfileSnapshotPostRequestBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<CloudPcUserProfileBulkActionResult | undefined>;
     /**
-     * Invoke action bulkExportUserProfileSnapshot
+     * Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

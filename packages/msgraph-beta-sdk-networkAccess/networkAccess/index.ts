@@ -36,6 +36,8 @@ import { TlsRequestBuilderNavigationMetadata, TlsRequestBuilderRequestsMetadata,
 // @ts-ignore
 import { TlsInspectionPoliciesRequestBuilderNavigationMetadata, TlsInspectionPoliciesRequestBuilderRequestsMetadata, type TlsInspectionPoliciesRequestBuilder } from './tlsInspectionPolicies/index.js';
 // @ts-ignore
+import { type WebFilteringPoliciesRequestBuilder, WebFilteringPoliciesRequestBuilderNavigationMetadata, WebFilteringPoliciesRequestBuilderRequestsMetadata } from './webFilteringPolicies/index.js';
+// @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
 
 /**
@@ -102,6 +104,10 @@ export interface NetworkAccessRequestBuilder extends BaseRequestBuilder<NetworkA
      * Provides operations to manage the tlsInspectionPolicies property of the microsoft.graph.networkaccess.networkAccessRoot entity.
      */
     get tlsInspectionPolicies(): TlsInspectionPoliciesRequestBuilder;
+    /**
+     * Provides operations to manage the webFilteringPolicies property of the microsoft.graph.networkaccess.networkAccessRoot entity.
+     */
+    get webFilteringPolicies(): WebFilteringPoliciesRequestBuilder;
     /**
      * Get networkAccess
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
@@ -216,6 +222,10 @@ export const NetworkAccessRequestBuilderNavigationMetadata: Record<Exclude<keyof
     tlsInspectionPolicies: {
         requestsMetadata: TlsInspectionPoliciesRequestBuilderRequestsMetadata,
         navigationMetadata: TlsInspectionPoliciesRequestBuilderNavigationMetadata,
+    },
+    webFilteringPolicies: {
+        requestsMetadata: WebFilteringPoliciesRequestBuilderRequestsMetadata,
+        navigationMetadata: WebFilteringPoliciesRequestBuilderNavigationMetadata,
     },
 };
 /**
