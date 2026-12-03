@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0-preview.87](https://github.com/microsoftgraph/msgraph-beta-sdk-typescript/compare/v1.0.0-preview.86...v1.0.0-preview.87) (2026-12-03)
+
+
+### Features
+
+* **generation:** update request builders and models ([f3c02e0](https://github.com/microsoftgraph/msgraph-beta-sdk-typescript/commit/f3c02e00cb9dbf4184904ccf0b5fd2551933a9ba))
+
 ## [1.0.0-preview.86](https://github.com/microsoftgraph/msgraph-beta-sdk-typescript/compare/v1.0.0-preview.85...v1.0.0-preview.86) (2026-11-20)
 
 
