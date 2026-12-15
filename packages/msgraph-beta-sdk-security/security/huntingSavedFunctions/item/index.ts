@@ -19,7 +19,7 @@ export interface HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuild
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<void>;
     /**
-     * Get huntingSavedFunctions from security
+     * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<HuntingSavedFunction>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
@@ -40,7 +40,7 @@ export interface HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuild
      */
      toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Get huntingSavedFunctions from security
+     * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -54,7 +54,7 @@ export interface HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuild
      toPatchRequestInformation(body: HuntingSavedFunction, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get huntingSavedFunctions from security
+ * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
  */
 export interface HuntingSavedFunctionItemRequestBuilderGetQueryParameters {
     /**

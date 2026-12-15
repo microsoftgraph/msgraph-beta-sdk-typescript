@@ -33,7 +33,7 @@ export interface GovernanceRequestItemRequestBuilder extends BaseRequestBuilder<
      */
      get(requestConfiguration?: RequestConfiguration<GovernanceRequestItemRequestBuilderGetQueryParameters> | undefined) : Promise<GovernanceRequest | undefined>;
     /**
-     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<GovernanceRequest>}
@@ -54,7 +54,7 @@ export interface GovernanceRequestItemRequestBuilder extends BaseRequestBuilder<
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<GovernanceRequestItemRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
     /**
-     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

@@ -22,6 +22,8 @@ import { IncomingChannelsRequestBuilderNavigationMetadata, IncomingChannelsReque
 // @ts-ignore
 import { InstalledAppsRequestBuilderNavigationMetadata, InstalledAppsRequestBuilderRequestsMetadata, type InstalledAppsRequestBuilder } from './installedApps/index.js';
 // @ts-ignore
+import { JoinRequestsRequestBuilderNavigationMetadata, JoinRequestsRequestBuilderRequestsMetadata, type JoinRequestsRequestBuilder } from './joinRequests/index.js';
+// @ts-ignore
 import { MembersRequestBuilderNavigationMetadata, MembersRequestBuilderRequestsMetadata, type MembersRequestBuilder } from './members/index.js';
 // @ts-ignore
 import { OperationsRequestBuilderNavigationMetadata, OperationsRequestBuilderRequestsMetadata, type OperationsRequestBuilder } from './operations/index.js';
@@ -86,6 +88,10 @@ export interface TeamRequestBuilder extends BaseRequestBuilder<TeamRequestBuilde
      * Provides operations to manage the installedApps property of the microsoft.graph.team entity.
      */
     get installedApps(): InstalledAppsRequestBuilder;
+    /**
+     * Provides operations to manage the joinRequests property of the microsoft.graph.team entity.
+     */
+    get joinRequests(): JoinRequestsRequestBuilder;
     /**
      * Provides operations to manage the members property of the microsoft.graph.team entity.
      */
@@ -242,6 +248,10 @@ export const TeamRequestBuilderNavigationMetadata: Record<Exclude<keyof TeamRequ
     installedApps: {
         requestsMetadata: InstalledAppsRequestBuilderRequestsMetadata,
         navigationMetadata: InstalledAppsRequestBuilderNavigationMetadata,
+    },
+    joinRequests: {
+        requestsMetadata: JoinRequestsRequestBuilderRequestsMetadata,
+        navigationMetadata: JoinRequestsRequestBuilderNavigationMetadata,
     },
     members: {
         requestsMetadata: MembersRequestBuilderRequestsMetadata,

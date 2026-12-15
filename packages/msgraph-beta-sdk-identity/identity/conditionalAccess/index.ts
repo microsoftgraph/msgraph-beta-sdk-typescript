@@ -14,6 +14,8 @@ import { EvaluateRequestBuilderRequestsMetadata, type EvaluateRequestBuilder } f
 // @ts-ignore
 import { NamedLocationsRequestBuilderNavigationMetadata, NamedLocationsRequestBuilderRequestsMetadata, type NamedLocationsRequestBuilder } from './namedLocations/index.js';
 // @ts-ignore
+import { PlansRequestBuilderNavigationMetadata, PlansRequestBuilderRequestsMetadata, type PlansRequestBuilder } from './plans/index.js';
+// @ts-ignore
 import { PoliciesRequestBuilderNavigationMetadata, PoliciesRequestBuilderRequestsMetadata, type PoliciesRequestBuilder } from './policies/index.js';
 // @ts-ignore
 import { SettingsRequestBuilderRequestsMetadata, type SettingsRequestBuilder } from './settings/index.js';
@@ -51,6 +53,10 @@ export interface ConditionalAccessRequestBuilder extends BaseRequestBuilder<Cond
      * Provides operations to manage the namedLocations property of the microsoft.graph.conditionalAccessRoot entity.
      */
     get namedLocations(): NamedLocationsRequestBuilder;
+    /**
+     * Provides operations to manage the plans property of the microsoft.graph.conditionalAccessRoot entity.
+     */
+    get plans(): PlansRequestBuilder;
     /**
      * Provides operations to manage the policies property of the microsoft.graph.conditionalAccessRoot entity.
      */
@@ -94,6 +100,10 @@ export const ConditionalAccessRequestBuilderNavigationMetadata: Record<Exclude<k
     namedLocations: {
         requestsMetadata: NamedLocationsRequestBuilderRequestsMetadata,
         navigationMetadata: NamedLocationsRequestBuilderNavigationMetadata,
+    },
+    plans: {
+        requestsMetadata: PlansRequestBuilderRequestsMetadata,
+        navigationMetadata: PlansRequestBuilderNavigationMetadata,
     },
     policies: {
         requestsMetadata: PoliciesRequestBuilderRequestsMetadata,
