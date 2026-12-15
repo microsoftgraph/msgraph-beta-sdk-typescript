@@ -8,6 +8,8 @@ import { createODataErrorFromDiscriminatorValue, type ODataError } from '@micros
 // @ts-ignore
 import { CountRequestBuilderRequestsMetadata, type CountRequestBuilder } from './count/index.js';
 // @ts-ignore
+import { FilterByCurrentUserRequestBuilderRequestsMetadata, type FilterByCurrentUserRequestBuilder } from './filterByCurrentUser/index.js';
+// @ts-ignore
 import { DelegatedAdminCustomerItemRequestBuilderNavigationMetadata, DelegatedAdminCustomerItemRequestBuilderRequestsMetadata, type DelegatedAdminCustomerItemRequestBuilder } from './item/index.js';
 // @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
@@ -20,6 +22,10 @@ export interface DelegatedAdminCustomersRequestBuilder extends BaseRequestBuilde
      * Provides operations to count the resources in the collection.
      */
     get count(): CountRequestBuilder;
+    /**
+     * Provides operations to call the filterByCurrentUser method.
+     */
+    get filterByCurrentUser(): FilterByCurrentUserRequestBuilder;
     /**
      * Provides operations to manage the delegatedAdminCustomers property of the microsoft.graph.tenantRelationship entity.
      * @param delegatedAdminCustomerId The unique identifier of delegatedAdminCustomer
@@ -121,6 +127,9 @@ export const DelegatedAdminCustomersRequestBuilderNavigationMetadata: Record<Exc
     },
     count: {
         requestsMetadata: CountRequestBuilderRequestsMetadata,
+    },
+    filterByCurrentUser: {
+        requestsMetadata: FilterByCurrentUserRequestBuilderRequestsMetadata,
     },
 };
 /**

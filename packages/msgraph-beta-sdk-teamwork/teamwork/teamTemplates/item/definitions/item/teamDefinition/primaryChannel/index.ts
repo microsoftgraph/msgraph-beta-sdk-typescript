@@ -20,6 +20,8 @@ import { FilesFolderRequestBuilderNavigationMetadata, FilesFolderRequestBuilderR
 // @ts-ignore
 import { JoinedUsersRequestBuilderNavigationMetadata, JoinedUsersRequestBuilderRequestsMetadata, type JoinedUsersRequestBuilder } from './joinedUsers/index.js';
 // @ts-ignore
+import { JoinRequestsRequestBuilderNavigationMetadata, JoinRequestsRequestBuilderRequestsMetadata, type JoinRequestsRequestBuilder } from './joinRequests/index.js';
+// @ts-ignore
 import { MembersRequestBuilderNavigationMetadata, MembersRequestBuilderRequestsMetadata, type MembersRequestBuilder } from './members/index.js';
 // @ts-ignore
 import { MessagesRequestBuilderNavigationMetadata, MessagesRequestBuilderRequestsMetadata, type MessagesRequestBuilder } from './messages/index.js';
@@ -74,6 +76,10 @@ export interface PrimaryChannelRequestBuilder extends BaseRequestBuilder<Primary
      * Provides operations to manage the joinedUsers property of the microsoft.graph.channel entity.
      */
     get joinedUsers(): JoinedUsersRequestBuilder;
+    /**
+     * Provides operations to manage the joinRequests property of the microsoft.graph.channel entity.
+     */
+    get joinRequests(): JoinRequestsRequestBuilder;
     /**
      * Provides operations to manage the members property of the microsoft.graph.channel entity.
      */
@@ -207,6 +213,10 @@ export const PrimaryChannelRequestBuilderNavigationMetadata: Record<Exclude<keyo
     joinedUsers: {
         requestsMetadata: JoinedUsersRequestBuilderRequestsMetadata,
         navigationMetadata: JoinedUsersRequestBuilderNavigationMetadata,
+    },
+    joinRequests: {
+        requestsMetadata: JoinRequestsRequestBuilderRequestsMetadata,
+        navigationMetadata: JoinRequestsRequestBuilderNavigationMetadata,
     },
     members: {
         requestsMetadata: MembersRequestBuilderRequestsMetadata,

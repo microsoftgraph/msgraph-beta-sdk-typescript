@@ -755,6 +755,10 @@ export interface Connection extends Entity, Parsable {
      */
     privateAccessDetails?: PrivateAccessDetails | null;
     /**
+     * The privateSourceIp property
+     */
+    privateSourceIp?: string | null;
+    /**
      * Accumulative bytes received.
      */
     receivedBytes?: number | null;
@@ -3356,6 +3360,7 @@ export function deserializeIntoConnection(connection: Partial<Connection> | unde
         "networkProtocol": n => { connection.networkProtocol = n.getEnumValue<NetworkingProtocol>(NetworkingProtocolObject); },
         "popProcessingRegion": n => { connection.popProcessingRegion = n.getStringValue(); },
         "privateAccessDetails": n => { connection.privateAccessDetails = n.getObjectValue<PrivateAccessDetails>(createPrivateAccessDetailsFromDiscriminatorValue); },
+        "privateSourceIp": n => { connection.privateSourceIp = n.getStringValue(); },
         "receivedBytes": n => { connection.receivedBytes = n.getNumberValue(); },
         "sentBytes": n => { connection.sentBytes = n.getNumberValue(); },
         "sourceIp": n => { connection.sourceIp = n.getStringValue(); },
@@ -7250,6 +7255,7 @@ export function serializeConnection(writer: SerializationWriter, connection: Par
     writer.writeEnumValue<NetworkingProtocol>("networkProtocol", connection.networkProtocol);
     writer.writeStringValue("popProcessingRegion", connection.popProcessingRegion);
     writer.writeObjectValue<PrivateAccessDetails>("privateAccessDetails", connection.privateAccessDetails, serializePrivateAccessDetails);
+    writer.writeStringValue("privateSourceIp", connection.privateSourceIp);
     writer.writeNumberValue("receivedBytes", connection.receivedBytes);
     writer.writeNumberValue("sentBytes", connection.sentBytes);
     writer.writeStringValue("sourceIp", connection.sourceIp);
@@ -10461,6 +10467,7 @@ export const TrafficForwardingTypeObject = {
     Internet: "internet",
     Private: "private",
     UnknownFutureValue: "unknownFutureValue",
+    Entra: "entra",
 } as const;
 export const TrafficTypeObject = {
     Internet: "internet",

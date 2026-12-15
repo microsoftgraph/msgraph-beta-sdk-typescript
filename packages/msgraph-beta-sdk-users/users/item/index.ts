@@ -6,6 +6,8 @@ import { createUserFromDiscriminatorValue, serializeUser, type User } from '@mic
 // @ts-ignore
 import { createODataErrorFromDiscriminatorValue, type ODataError } from '@microsoft/msgraph-beta-sdk/models/oDataErrors/index.js';
 // @ts-ignore
+import { AccessibleTenantsRequestBuilderRequestsMetadata, type AccessibleTenantsRequestBuilder } from './accessibleTenants/index.js';
+// @ts-ignore
 import { ActivitiesRequestBuilderNavigationMetadata, ActivitiesRequestBuilderRequestsMetadata, type ActivitiesRequestBuilder } from './activities/index.js';
 // @ts-ignore
 import { AdhocCallsRequestBuilderNavigationMetadata, AdhocCallsRequestBuilderRequestsMetadata, type AdhocCallsRequestBuilder } from './adhocCalls/index.js';
@@ -270,6 +272,10 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
  * Provides operations to manage the collection of user entities.
  */
 export interface UserItemRequestBuilder extends BaseRequestBuilder<UserItemRequestBuilder> {
+    /**
+     * Provides operations to manage the accessibleTenants property of the microsoft.graph.user entity.
+     */
+    get accessibleTenants(): AccessibleTenantsRequestBuilder;
     /**
      * Provides operations to manage the activities property of the microsoft.graph.user entity.
      */
@@ -897,6 +903,9 @@ export const UserItemRequestBuilderNavigationMetadata: Record<Exclude<keyof User
     reminderViewWithStartDateTimeWithEndDateTime: {
         requestsMetadata: ReminderViewWithStartDateTimeWithEndDateTimeRequestBuilderRequestsMetadata,
         pathParametersMappings: ["EndDateTime", "StartDateTime"],
+    },
+    accessibleTenants: {
+        requestsMetadata: AccessibleTenantsRequestBuilderRequestsMetadata,
     },
     activities: {
         requestsMetadata: ActivitiesRequestBuilderRequestsMetadata,

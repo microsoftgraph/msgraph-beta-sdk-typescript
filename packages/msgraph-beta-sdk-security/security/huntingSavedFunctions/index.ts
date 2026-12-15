@@ -27,28 +27,30 @@ export interface HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder<
      */
      byHuntingSavedFunctionId(huntingSavedFunctionId: string) : HuntingSavedFunctionItemRequestBuilder;
     /**
-     * Get huntingSavedFunctions from security
+     * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<HuntingSavedFunctionCollectionResponse>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/security-list-huntingsavedfunctions?view=graph-rest-beta|Find more info here}
      */
      get(requestConfiguration?: RequestConfiguration<HuntingSavedFunctionsRequestBuilderGetQueryParameters> | undefined) : Promise<HuntingSavedFunctionCollectionResponse | undefined>;
     /**
-     * Create new navigation property to huntingSavedFunctions for security
+     * Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<HuntingSavedFunction>}
      * @throws {ODataError} error when the service returns a 4XX or 5XX status code
+     * @see {@link https://learn.microsoft.com/graph/api/security-post-huntingsavedfunctions?view=graph-rest-beta|Find more info here}
      */
      post(body: HuntingSavedFunction, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<HuntingSavedFunction | undefined>;
     /**
-     * Get huntingSavedFunctions from security
+     * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<HuntingSavedFunctionsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
     /**
-     * Create new navigation property to huntingSavedFunctions for security
+     * Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
@@ -56,7 +58,7 @@ export interface HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder<
      toPostRequestInformation(body: HuntingSavedFunction, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
 }
 /**
- * Get huntingSavedFunctions from security
+ * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
  */
 export interface HuntingSavedFunctionsRequestBuilderGetQueryParameters {
     /**

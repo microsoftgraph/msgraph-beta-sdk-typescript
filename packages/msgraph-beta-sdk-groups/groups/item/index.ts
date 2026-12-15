@@ -88,6 +88,8 @@ import { SettingsRequestBuilderNavigationMetadata, SettingsRequestBuilderRequest
 // @ts-ignore
 import { SitesRequestBuilderNavigationMetadata, SitesRequestBuilderRequestsMetadata, type SitesRequestBuilder } from './sites/index.js';
 // @ts-ignore
+import { SponsorOfRequestBuilderNavigationMetadata, SponsorOfRequestBuilderRequestsMetadata, type SponsorOfRequestBuilder } from './sponsorOf/index.js';
+// @ts-ignore
 import { SubscribeByMailRequestBuilderRequestsMetadata, type SubscribeByMailRequestBuilder } from './subscribeByMail/index.js';
 // @ts-ignore
 import { TeamRequestBuilderNavigationMetadata, TeamRequestBuilderRequestsMetadata, type TeamRequestBuilder } from './team/index.js';
@@ -272,6 +274,10 @@ export interface GroupItemRequestBuilder extends BaseRequestBuilder<GroupItemReq
      * Provides operations to manage the sites property of the microsoft.graph.group entity.
      */
     get sites(): SitesRequestBuilder;
+    /**
+     * Provides operations to manage the sponsorOf property of the microsoft.graph.group entity.
+     */
+    get sponsorOf(): SponsorOfRequestBuilder;
     /**
      * Provides operations to call the subscribeByMail method.
      */
@@ -517,6 +523,10 @@ export const GroupItemRequestBuilderNavigationMetadata: Record<Exclude<keyof Gro
     sites: {
         requestsMetadata: SitesRequestBuilderRequestsMetadata,
         navigationMetadata: SitesRequestBuilderNavigationMetadata,
+    },
+    sponsorOf: {
+        requestsMetadata: SponsorOfRequestBuilderRequestsMetadata,
+        navigationMetadata: SponsorOfRequestBuilderNavigationMetadata,
     },
     subscribeByMail: {
         requestsMetadata: SubscribeByMailRequestBuilderRequestsMetadata,

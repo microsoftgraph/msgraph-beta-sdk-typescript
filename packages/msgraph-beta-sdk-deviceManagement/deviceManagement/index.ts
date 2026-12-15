@@ -104,6 +104,8 @@ import { DeviceCustomAttributeShellScriptsRequestBuilderNavigationMetadata, Devi
 // @ts-ignore
 import { DeviceEnrollmentConfigurationsRequestBuilderNavigationMetadata, DeviceEnrollmentConfigurationsRequestBuilderRequestsMetadata, type DeviceEnrollmentConfigurationsRequestBuilder } from './deviceEnrollmentConfigurations/index.js';
 // @ts-ignore
+import { DeviceESimStatusesRequestBuilderNavigationMetadata, DeviceESimStatusesRequestBuilderRequestsMetadata, type DeviceESimStatusesRequestBuilder } from './deviceESimStatuses/index.js';
+// @ts-ignore
 import { DeviceHealthScriptsRequestBuilderNavigationMetadata, DeviceHealthScriptsRequestBuilderRequestsMetadata, type DeviceHealthScriptsRequestBuilder } from './deviceHealthScripts/index.js';
 // @ts-ignore
 import { DeviceManagementPartnersRequestBuilderNavigationMetadata, DeviceManagementPartnersRequestBuilderRequestsMetadata, type DeviceManagementPartnersRequestBuilder } from './deviceManagementPartners/index.js';
@@ -595,6 +597,10 @@ export interface DeviceManagementRequestBuilder extends BaseRequestBuilder<Devic
      * Provides operations to manage the deviceEnrollmentConfigurations property of the microsoft.graph.deviceManagement entity.
      */
     get deviceEnrollmentConfigurations(): DeviceEnrollmentConfigurationsRequestBuilder;
+    /**
+     * Provides operations to manage the deviceESimStatuses property of the microsoft.graph.deviceManagement entity.
+     */
+    get deviceESimStatuses(): DeviceESimStatusesRequestBuilder;
     /**
      * Provides operations to manage the deviceHealthScripts property of the microsoft.graph.deviceManagement entity.
      */
@@ -1461,6 +1467,10 @@ export const DeviceManagementRequestBuilderNavigationMetadata: Record<Exclude<ke
     deviceEnrollmentConfigurations: {
         requestsMetadata: DeviceEnrollmentConfigurationsRequestBuilderRequestsMetadata,
         navigationMetadata: DeviceEnrollmentConfigurationsRequestBuilderNavigationMetadata,
+    },
+    deviceESimStatuses: {
+        requestsMetadata: DeviceESimStatusesRequestBuilderRequestsMetadata,
+        navigationMetadata: DeviceESimStatusesRequestBuilderNavigationMetadata,
     },
     deviceHealthScripts: {
         requestsMetadata: DeviceHealthScriptsRequestBuilderRequestsMetadata,

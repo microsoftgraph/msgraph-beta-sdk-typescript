@@ -35,7 +35,7 @@ export interface GovernanceRequestsRequestBuilder extends BaseRequestBuilder<Gov
      */
      get(requestConfiguration?: RequestConfiguration<GovernanceRequestsRequestBuilderGetQueryParameters> | undefined) : Promise<GovernanceRequestCollectionResponse | undefined>;
     /**
-     * Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+     * Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<GovernanceRequest>}
@@ -50,7 +50,7 @@ export interface GovernanceRequestsRequestBuilder extends BaseRequestBuilder<Gov
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<GovernanceRequestsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
     /**
-     * Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+     * Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

@@ -6715,6 +6715,7 @@ export const LifecyclePolicyComplianceStatusObject = {
     Compliant: "compliant",
     NonCompliant: "nonCompliant",
     UnknownFutureValue: "unknownFutureValue",
+    Warning: "warning",
 } as const;
 export const LifecyclePolicyEnforcementActionStateObject = {
     None: "none",
