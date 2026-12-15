@@ -1,6 +1,6 @@
 {
   "name": "@microsoft/msgraph-beta-sdk-governanceroleassignments",
-  "version": "1.0.0-preview.87",
+  "version": "1.0.0-preview.88",
   "description": "GovernanceRoleAssignments fluent API for Microsoft Graph",
   "keywords": [
     "Microsoft",
