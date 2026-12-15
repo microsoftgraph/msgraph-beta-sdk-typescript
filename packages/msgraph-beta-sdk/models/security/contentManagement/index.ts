@@ -11,7 +11,7 @@ import { type AdditionalDataHolder, type BackedModel, type BackingStore, type Pa
  */
 export interface ContentManagementRepository extends Entity, Parsable {
     /**
-     * Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook. Use the Prefer: include-unknown-enum-members request header to get defenderWorkbook.
+     * Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration.
      */
     contentTypes?: RepositoryContentType[] | null;
     /**
